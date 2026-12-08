@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Valley Roots Soccer — Youth Soccer Development</title>
+  <meta name="description" content="Training tips, methodology breakdowns, and parent resources for competitive youth soccer in Kings County, CA. Valley Roots Soccer blog.">
+  <meta name="keywords" content="youth soccer blog, soccer training tips, Ajax methodology, youth soccer parent guide, Kings County soccer, Hanford soccer">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Coach Jesus, Valley Roots Soccer">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://valleyrootssoccer.com/blog">
+  <link rel="icon" type="image/png" href="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS%20-%20Symbol%20Only.png">
+  <link rel="apple-touch-icon" href="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS%20-%20Symbol%20Only.png">
+
+  <meta property="og:title" content="Blog | Valley Roots Soccer - Youth Soccer Development">
+  <meta property="og:description" content="Training tips, methodology breakdowns, and parent resources for competitive youth soccer in Kings County, CA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://valleyrootssoccer.com/blog.html">
+  <meta property="og:image" content="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png">
+  <meta property="og:site_name" content="Valley Roots Soccer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | Valley Roots Soccer - Youth Soccer Development">
+  <meta name="twitter:description" content="Training tips, methodology breakdowns, and parent resources for competitive youth soccer.">
+  <meta name="twitter:image" content="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ── Featured Post ── */
+    #featured {
+      background: var(--white);
+      padding: 80px 48px;
+    }
+
+    .featured-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .featured-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .featured-label::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .featured-card {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .featured-card:hover { background: #222; }
+
+    .featured-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+    }
+
+    .featured-card-visual {
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .featured-card-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .featured-visual-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(80px, 10vw, 140px);
+      font-weight: 900;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.08);
+      color: transparent;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      position: relative;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .featured-card-content {
+      padding: 60px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-card-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .featured-card-tag::before {
+      content: '';
+      display: block;
+      width: 14px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .featured-card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .featured-card-excerpt {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .featured-card-link {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+      width: fit-content;
+    }
+
+    .featured-card-link:hover { color: var(--accent); }
+
+    /* ── Blog Grid ── */
+    #blog-grid-section {
+      background: #F4F4F4;
+      padding: 80px 48px;
+    }
+
+    .blog-grid-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .blog-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .blog-section-label::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--grey);
+    }
+
+    /* ── Categories ── */
+    #categories {
+      background: var(--white);
+      padding: 52px 48px;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .categories-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .cat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-right: 16px;
+    }
+
+    .cat-btn {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      padding: 10px 20px;
+      border: 1px solid var(--light);
+      background: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+
+    /* ── Newsletter ── */
+    #newsletter {
+      background: var(--dark);
+      padding: 96px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #newsletter::before {
+      content: 'VRS';
+      position: absolute;
+      right: -20px;
+      bottom: -40px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(120px, 16vw, 240px);
+      font-weight: 900;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      color: transparent;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .newsletter-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .newsletter-h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 5vw, 68px);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .newsletter-h2 .stroke {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+
+    .newsletter-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.75;
+    }
+
+    .newsletter-note {
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.2);
+      margin-top: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      #featured, #blog-grid-section, #categories, #newsletter { padding-left: 32px; padding-right: 32px; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-card-visual { min-height: 220px; }
+      .newsletter-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      #featured, #blog-grid-section, #categories, #newsletter { padding-left: 24px; padding-right: 24px; }
+      .newsletter-form { flex-direction: column; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3X46JNZ7H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F3X46JNZ7H');
+  </script>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header>
+    <nav id="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-logo">
+        <a href="index.html" aria-label="Valley Roots Soccer — home">
+          <img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png" alt="Valley Roots Soccer logo" width="148" height="36">
+        </a>
+      </div>
+      <ul class="nav-links" role="list">
+        <li><a href="about.html">About</a></li>
+        <li><a href="methodology.html">Method</a></li>
+        <li><a href="coach.html">Coach</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#cta" class="nav-cta">Book Evaluation</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav id="nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="about.html">About</a>
+      <a href="methodology.html">Method</a>
+      <a href="coach.html">Coach</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#cta">Book Free Evaluation →</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero" aria-labelledby="blog-h1">
+      <div class="page-hero-grid" aria-hidden="true"></div>
+      <div class="page-hero-vline" aria-hidden="true"></div>
+      <div class="page-hero-watermark" aria-hidden="true">BLOG</div>
+      <div class="page-hero-content">
+        <div class="page-hero-eyebrow">The Blog</div>
+        <h1 class="page-hero-h1" id="blog-h1">Soccer Development<br>Insights</h1>
+        <p class="page-hero-sub">Training tips, methodology breakdowns, and parent resources for competitive youth soccer.</p>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIES ── (above featured for quick filtering feel) ── -->
+    <section id="categories" aria-label="Post categories">
+      <div class="categories-inner">
+        <span class="cat-label">Browse:</span>
+        <button class="cat-btn active" type="button">All</button>
+        <button class="cat-btn" type="button">Training</button>
+        <button class="cat-btn" type="button">Methodology</button>
+        <button class="cat-btn" type="button">Parent Resources</button>
+        <button class="cat-btn" type="button">Local</button>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED POST ============ -->
+    <section id="featured" aria-labelledby="featured-post-h2">
+      <div class="featured-inner">
+        <div class="featured-label a-up">Featured Article</div>
+
+        <a href="blog-us-soccer-age-change.html" class="featured-card a-up d1" aria-labelledby="featured-post-h2">
+          <div class="featured-card-visual" aria-hidden="true">
+            <div class="featured-visual-text">AGE</div>
+          </div>
+          <div class="featured-card-content">
+            <div class="featured-card-tag">Parent Resources · U.S. Soccer News</div>
+            <h2 class="featured-card-title" id="featured-post-h2">U.S. Soccer Is Changing Age Groups. Here's What Every Parent Needs to Know.</h2>
+            <p class="featured-card-excerpt">U.S. Soccer is switching from calendar year to school year age groups — the biggest structural change to American youth soccer in years. Who it affects, what the Relative Age Effect is, and how to prepare your player before the new system takes hold.</p>
+            <span class="featured-card-link">
+              Read Article
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ BLOG GRID ============ -->
+    <section id="blog-grid-section" aria-label="All articles">
+      <div class="blog-grid-inner">
+        <div class="blog-section-label a-up">All Articles</div>
+
+        <div class="blog-grid a-up d1">
+
+          <!-- Card — Finding Soccer Training Fresno -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Local · Fresno</div>
+              <h3 class="blog-card-title">Finding Quality Soccer Training in Fresno: A Guide for Parents</h3>
+              <p class="blog-card-excerpt">Fresno's youth soccer scene has more options than most parents expect. Here's how to compare clubs, private training, and recreational leagues to find the right fit for your U8–U12 player.</p>
+              <a href="blog-finding-soccer-training-fresno.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Youth Soccer Training Visalia -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Local · Visalia</div>
+              <h3 class="blog-card-title">Youth Soccer Training in Visalia, CA: A Parent's Complete Guide</h3>
+              <p class="blog-card-excerpt">From VYSA recreational leagues to competitive clubs and private 1-on-1 training, here's everything Visalia parents need to know about developing their youth player in Tulare County.</p>
+              <a href="blog-youth-soccer-training-visalia.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Private vs Club Soccer Hanford -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Local · Hanford</div>
+              <h3 class="blog-card-title">Private Soccer Training vs. Club Soccer in Hanford: What Parents Need to Know</h3>
+              <p class="blog-card-excerpt">Club soccer develops team play. Private training develops the individual. Here's how Hanford parents are combining both to accelerate their player's development — and when to prioritize one over the other.</p>
+              <a href="blog-private-vs-club-soccer-hanford.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 1 — U.S. Soccer Age Change -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Parent Resources</div>
+              <h3 class="blog-card-title">U.S. Soccer Is Changing Age Groups. What Parents Need to Know.</h3>
+              <p class="blog-card-excerpt">Calendar year is out, school year is in. The biggest structural change to American youth soccer in years — and what it means for your player's team placement, tryouts, and development.</p>
+              <a href="blog-us-soccer-age-change.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Local</div>
+              <h3 class="blog-card-title">Youth Soccer Training in Hanford, CA: Why Location Matters</h3>
+              <p class="blog-card-excerpt">Finding consistent, quality training close to home makes all the difference for young players — and their parents. Here's what's actually available in Kings County and what to look for.</p>
+              <a href="blog-training-locations.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Ajax TIPS -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Methodology</div>
+              <h3 class="blog-card-title">What Is the Ajax TIPS Framework and Why Does It Work?</h3>
+              <p class="blog-card-excerpt">The Ajax methodology has produced world-class players for decades. Here's how Technique, Insight, Personality, and Speed apply to U8–U12 development in American youth soccer.</p>
+              <a href="methodology.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — What Age to Start Soccer -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Parent Guide</div>
+              <h3 class="blog-card-title">What Age Is Best to Start Soccer?</h3>
+              <p class="blog-card-excerpt">Is 10 too old to start soccer? The real answer — and why starting age matters far less than what happens after your child first steps on the field.</p>
+              <a href="blog-what-age-to-start-soccer.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — How to Coach Youth Soccer -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Coaching</div>
+              <h3 class="blog-card-title">How to Coach Youth Soccer: Positions, Rotations & the Ajax Way</h3>
+              <p class="blog-card-excerpt">Start everyone as a forward. Rotate positions every game. Never single out the weakest player. How the Ajax philosophy applies to youth coaching in recreational leagues.</p>
+              <a href="blog-how-to-coach-youth-soccer.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Youth Soccer Season Guide -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Parent Guide</div>
+              <h3 class="blog-card-title">Youth Soccer Season Guide: When It Starts & How Long Games Are</h3>
+              <p class="blog-card-excerpt">When does season start? How long are U8, U10, and U12 games? Everything first-time soccer parents in Hanford, Lemoore, and Kings County need to know.</p>
+              <a href="blog-youth-soccer-season-guide.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Soccer Ball Sizes & Training Apps -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Equipment</div>
+              <h3 class="blog-card-title">What Size Soccer Ball for an 8-Year-Old? + Best Training Apps</h3>
+              <p class="blog-card-excerpt">The right ball size by age group, what to look for in a quality training ball, and which apps are actually worth using — and their limits.</p>
+              <a href="blog-soccer-ball-size-and-training-apps.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Private Training Hanford -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Training Guide</div>
+              <h3 class="blog-card-title">Private Soccer Training in Hanford, CA: Is It Worth It?</h3>
+              <p class="blog-card-excerpt">Real costs, what you actually get, and how to know if private training is the right investment for your U8-U12 player right now.</p>
+              <a href="blog-private-training-hanford.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — Club Soccer Tryouts Kings County -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Tryout Prep</div>
+              <h3 class="blog-card-title">How to Prepare Your Child for Club Soccer Tryouts in Kings County</h3>
+              <p class="blog-card-excerpt">City SC tryouts are in May and December. What coaches evaluate, the 3-month prep timeline, and registration rules every parent needs to know.</p>
+              <a href="blog-club-soccer-tryouts-kings-county.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card — 1-on-1 vs Group Training -->
+          <article class="blog-card">
+            <div class="blog-card-inner">
+              <div class="blog-card-tag">Training Guide</div>
+              <h3 class="blog-card-title">1-on-1 vs Group Soccer Training: A Kings County Parent's Guide</h3>
+              <p class="blog-card-excerpt">Touch counts, real costs, and when each format makes sense. The numbers behind why individual training produces faster technical development.</p>
+              <a href="blog-1on1-vs-group-training.html" class="blog-card-link">
+                Read More
+                <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER CTA ============ -->
+    <section id="newsletter" aria-labelledby="newsletter-h2">
+      <div class="newsletter-inner">
+        <div class="a-left">
+          <div class="eyebrow light">Stay Sharp</div>
+          <h2 class="newsletter-h2" id="newsletter-h2">Get Development Tips<br><span class="stroke">Straight to Your Inbox</span></h2>
+          <p class="newsletter-sub">Training insights, methodology breakdowns, and parent guides — sent directly to you. No spam. Unsubscribe anytime.</p>
+        </div>
+        <div class="a-right">
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.35);line-height:1.7;margin-bottom:24px;">Join parents from Hanford, Lemoore, and Visalia who follow Valley Roots for development insights.</p>
+          <form class="newsletter-form" action="#" method="POST" novalidate>
+            <input
+              type="email"
+              name="email"
+              class="newsletter-input"
+              placeholder="your@email.com"
+              required
+              autocomplete="email"
+              aria-label="Email address for newsletter"
+            >
+            <button type="submit" class="btn btn-white" style="white-space:nowrap;flex-shrink:0;">
+              Subscribe
+              <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+          <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-logo">
+        <a href="index.html">
+          <img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VALLEY%20-%20White%20Logo.png" alt="Valley Roots Soccer" width="112" height="28">
+        </a>
+      </div>
+      <p class="foot-copy">© 2026 Valley Roots Soccer · Hanford, CA · Individual Youth Training U8–U12</p>
+      <ul class="foot-links" role="list">
+        <li><a href="about.html">About</a></li>
+        <li><a href="methodology.html">Method</a></li>
+        <li><a href="coach.html">Coach</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#cta">Contact</a></li>
+      </ul>
+      <div style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
+        <a href="tel:+18058850255" style="font-size:12px;color:rgba(255,255,255,0.3);">(805) 885-0255</a>
+        <span style="color:rgba(255,255,255,0.1);font-size:12px;">·</span>
+        <a href="mailto:valleyrootssoccer@gmail.com" style="font-size:12px;color:rgba(255,255,255,0.3);">valleyrootssoccer@gmail.com</a>
+        <span style="color:rgba(255,255,255,0.1);font-size:12px;">·</span>
+        <a href="https://www.instagram.com/valleyrootssoccer" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:rgba(255,255,255,0.3);">@valleyrootssoccer</a>
+      </div>
+    </div>
+    <p style="font-size:11px;color:rgba(255,255,255,0.2);text-align:center;padding:24px 48px 0;margin:0;">This site uses Google Analytics to understand how visitors interact with the site. No personal information is collected without your consent.</p>
+  </footer>
+
+  <!-- ============ STICKY CTA ============ -->
+  <div id="sticky-cta" aria-label="Book a free evaluation">
+    <a href="index.html#cta">
+      Book Your Free Evaluation
+      <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    var hamburger = document.getElementById('hamburger');
+    var drawer    = document.getElementById('nav-drawer');
+    hamburger.addEventListener('click', function () {
+      var open = drawer.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      drawer.setAttribute('aria-hidden', !open);
+    });
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        drawer.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    var els = document.querySelectorAll('.a-fade,.a-up,.a-left,.a-right');
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { obs.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('vis'); });
+    }
+
+    /* Category buttons — visual only */
+    document.querySelectorAll('.cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.cat-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  }());
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    var s = document.getElementById('sticky-cta');
+    window.addEventListener('scroll', function () {
+      s.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+  }());
+  </script>
+
+  <!-- GA4 Event Tracking -->
+  <script>
+  (function () {
+    'use strict';
+    document.querySelectorAll('a[href*="#cta"], .nav-cta, #sticky-cta a').forEach(function (el) {
+      el.addEventListener('click', function () {
+        gtag('event', 'click', { event_category: 'cta', event_label: 'book_evaluation_click', value: 1 });
+      });
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        gtag('event', 'click', { event_category: 'contact', event_label: 'phone_click', value: 1 });
+      });
+    });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        gtag('event', 'click', { event_category: 'contact', event_label: 'email_click', value: 1 });
+      });
+    });
+    document.querySelectorAll('a[href^="http"]:not([href*="valleyrootssoccer.com"])').forEach(function (el) {
+      el.addEventListener('click', function () {
+        gtag('event', 'click', { event_category: 'outbound', event_label: this.href, value: 1 });
+      });
+    });
+  }());
+  </script>
+
+</body>
+</html>

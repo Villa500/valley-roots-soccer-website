@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Homepage — highest priority -->
+  <url>
+    <loc>https://valleyrootssoccer.com/</loc>
+    <lastmod>2026-03-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Booking / Free Assessment landing page -->
+  <url>
+    <loc>https://valleyrootssoccer.com/book</loc>
+    <lastmod>2026-04-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About -->
+  <url>
+    <loc>https://valleyrootssoccer.com/about</loc>
+    <lastmod>2026-03-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Methodology -->
+  <url>
+    <loc>https://valleyrootssoccer.com/methodology</loc>
+    <lastmod>2026-03-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Coach -->
+  <url>
+    <loc>https://valleyrootssoccer.com/coach</loc>
+    <lastmod>2026-03-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog index — changes more frequently as posts are added -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog</loc>
+    <lastmod>2026-03-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Blog article — local SEO page covering training locations -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-training-locations</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Power Page — primary local SEO target: "private soccer training Hanford CA" -->
+  <url>
+    <loc>https://valleyrootssoccer.com/private-soccer-training-hanford</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Blog article — U.S. Soccer age group change, timely news content -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-us-soccer-age-change</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Blog article — what age to start soccer -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-what-age-to-start-soccer</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — how to coach youth soccer -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-how-to-coach-youth-soccer</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — youth soccer season guide -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-youth-soccer-season-guide</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — soccer ball sizes and training apps -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-soccer-ball-size-and-training-apps</loc>
+    <lastmod>2026-03-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — private soccer training Hanford CA -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-private-training-hanford</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — club soccer tryouts Kings County -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-club-soccer-tryouts-kings-county</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — 1-on-1 vs group soccer training -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-1on1-vs-group-training</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Blog article — private training vs club soccer Hanford -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-private-vs-club-soccer-hanford</loc>
+    <lastmod>2026-04-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Location landing pages — local SEO targets -->
+  <url>
+    <loc>https://valleyrootssoccer.com/hanford-soccer-training</loc>
+    <lastmod>2026-04-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://valleyrootssoccer.com/visalia-soccer-training</loc>
+    <lastmod>2026-04-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://valleyrootssoccer.com/lemoore-soccer-training</loc>
+    <lastmod>2026-04-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Location landing page — Fresno -->
+  <url>
+    <loc>https://valleyrootssoccer.com/fresno-soccer-training</loc>
+    <lastmod>2026-04-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- Blog article — youth soccer training Visalia -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-youth-soccer-training-visalia</loc>
+    <lastmod>2026-04-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Blog article — finding soccer training Fresno -->
+  <url>
+    <loc>https://valleyrootssoccer.com/blog-finding-soccer-training-fresno</loc>
+    <lastmod>2026-04-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+</urlset>

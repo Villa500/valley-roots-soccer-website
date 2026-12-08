@@ -1,0 +1,143 @@
+# netlify.toml — Valley Roots Soccer
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  publish = "."       # Root of the repo is the publish directory (no build step)
+
+# Clean URL redirects — removes .html extension for SEO-friendly URLs
+# /private-soccer-training-hanford → serves the .html file with a 200 (no redirect, same URL shown)
+[[redirects]]
+  from = "/about"
+  to   = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/methodology"
+  to   = "/methodology.html"
+  status = 200
+
+[[redirects]]
+  from = "/coach"
+  to   = "/coach.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to   = "/blog.html"
+  status = 200
+
+[[redirects]]
+  from = "/hanford-soccer-training"
+  to   = "/hanford-soccer-training.html"
+  status = 200
+
+[[redirects]]
+  from = "/visalia-soccer-training"
+  to   = "/visalia-soccer-training.html"
+  status = 200
+
+[[redirects]]
+  from = "/lemoore-soccer-training"
+  to   = "/lemoore-soccer-training.html"
+  status = 200
+
+[[redirects]]
+  from = "/private-soccer-training-hanford"
+  to   = "/private-soccer-training-hanford.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-training-locations"
+  to   = "/blog-training-locations.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-us-soccer-age-change"
+  to   = "/blog-us-soccer-age-change.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-what-age-to-start-soccer"
+  to   = "/blog-what-age-to-start-soccer.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-how-to-coach-youth-soccer"
+  to   = "/blog-how-to-coach-youth-soccer.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-youth-soccer-season-guide"
+  to   = "/blog-youth-soccer-season-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-soccer-ball-size-and-training-apps"
+  to   = "/blog-soccer-ball-size-and-training-apps.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-private-training-hanford"
+  to   = "/blog-private-training-hanford.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-club-soccer-tryouts-kings-county"
+  to   = "/blog-club-soccer-tryouts-kings-county.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-1on1-vs-group-training"
+  to   = "/blog-1on1-vs-group-training.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-private-vs-club-soccer-hanford"
+  to   = "/blog-private-vs-club-soccer-hanford.html"
+  status = 200
+
+[[redirects]]
+  from = "/book"
+  to   = "/book.html"
+  status = 200
+
+[[redirects]]
+  from = "/free-assessment"
+  to   = "/book.html"
+  status = 200
+
+[[redirects]]
+  from = "/fresno-soccer-training"
+  to   = "/fresno-soccer-training.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-youth-soccer-training-visalia"
+  to   = "/blog-youth-soccer-training-visalia.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-finding-soccer-training-fresno"
+  to   = "/blog-finding-soccer-training-fresno.html"
+  status = 200
+
+# Cache HTML files with revalidation so Netlify always serves the latest version
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Aggressively cache CSS/JS assets (fingerprint filenames if you version them later)
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Security headers applied to every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options          = "SAMEORIGIN"
+    X-Content-Type-Options   = "nosniff"
+    Referrer-Policy          = "strict-origin-when-cross-origin"
+    Permissions-Policy       = "camera=(), microphone=(), geolocation=()"
