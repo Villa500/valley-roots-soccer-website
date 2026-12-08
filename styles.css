@@ -1916,6 +1916,10 @@ span.lp-hero-trust, .lp-hero-sub, .lp-stats-label, .lp-stat-label { color:#C9C6B
 
 body:has(#lp-hero) [style*="color:rgba(255,255,255,0.4)"],
 body:has(#lp-hero) [style*="color:rgba(255,255,255,0.3)"],
+body:has(#lp-hero) [style*="color:rgba(255,255,255,0.25)"],
+body:has(#lp-hero) [style*="color:rgba(255,255,255,0.2)"],
+body:has(#lp-hero) .lp-p-light,
+body:has(#lp-hero) .tips-desc,
 body:has(#lp-hero) span.lp-hero-trust { color:#C9C6BC !important; }
 body:has(#lp-hero) footer a[href^="tel:"],
 body:has(#lp-hero) section[style*="background:#1A1A1A"] a[href^="tel:"] { color:#F3F0E7 !important; }
@@ -1924,3 +1928,6 @@ body:has(#lp-hero) section[style*="background:#1A1A1A"] a[href^="tel:"] { color:
 .article-cta-inline h2 { color:#F3F0E7; }
 .article-cta-inline p { color:#C9C6BC !important; }
 .article-cta-inline a { color:#D97447 !important; text-decoration:underline; }
+
+footer:not(.home-footer):not(.bk-footer) a[href^="tel:"] { color:#F3F0E7 !important; }
+.home-footer a[href^="tel:"], .bk-footer a[href^="tel:"] { color:#141512 !important; }
