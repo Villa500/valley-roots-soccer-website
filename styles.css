@@ -1931,3 +1931,16 @@ body:has(#lp-hero) section[style*="background:#1A1A1A"] a[href^="tel:"] { color:
 
 footer:not(.home-footer):not(.bk-footer) a[href^="tel:"] { color:#F3F0E7 !important; }
 .home-footer a[href^="tel:"], .bk-footer a[href^="tel:"] { color:#141512 !important; }
+
+
+/* Campaign and conversion contrast polish */
+.campaign-bar{display:flex;justify-content:center;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:12px 20px;background:#D97447;color:#141512;border-bottom:1px solid #141512;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em;line-height:1.45}
+.campaign-bar span,.campaign-bar strong{color:#141512}
+.campaign-bar:hover{background:#e17e52}
+@media(max-width:640px){.campaign-bar{gap:4px 10px;padding:11px 14px;font-size:10px}}
+div.article-cta-inline-title{color:#141512!important;background:#D97447;padding:8px 12px;display:inline-block}
+.ball-size-card-s3 div.ball-size-card-label{color:#F3F0E7!important;font-weight:800!important}
+.ball-size-card-s4 div.ball-size-card-label{color:#141512!important;font-weight:800!important}
+.ball-size-card-s5 div.ball-size-card-label{color:#141512!important;font-weight:800!important}
+div.lp-proof-label{color:#F3F0E7!important}
+.hero-copy{color:#141512!important}

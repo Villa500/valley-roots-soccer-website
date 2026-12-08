@@ -24,7 +24,10 @@
     { "source": "/free-assessment", "destination": "/book.html" },
     { "source": "/fresno-soccer-training", "destination": "/fresno-soccer-training.html" },
     { "source": "/blog-youth-soccer-training-visalia", "destination": "/blog-youth-soccer-training-visalia.html" },
-    { "source": "/blog-finding-soccer-training-fresno", "destination": "/blog-finding-soccer-training-fresno.html" }
+    { "source": "/blog-finding-soccer-training-fresno", "destination": "/blog-finding-soccer-training-fresno.html" },
+    { "source": "/partner-training", "destination": "/partner-training.html" },
+    { "source": "/tulare-soccer-training", "destination": "/tulare-soccer-training.html" },
+    { "source": "/free-ball-mastery-guide", "destination": "/free-ball-mastery-guide.html" }
   ],
   "headers": [
     {
