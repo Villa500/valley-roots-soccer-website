@@ -1,55 +1,194 @@
-﻿{
+{
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/methodology", "destination": "/methodology.html" },
-    { "source": "/coach", "destination": "/coach.html" },
-    { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/hanford-soccer-training", "destination": "/hanford-soccer-training.html" },
-    { "source": "/visalia-soccer-training", "destination": "/visalia-soccer-training.html" },
-    { "source": "/lemoore-soccer-training", "destination": "/lemoore-soccer-training.html" },
-    { "source": "/private-soccer-training-hanford", "destination": "/private-soccer-training-hanford.html" },
-    { "source": "/blog-training-locations", "destination": "/blog-training-locations.html" },
-    { "source": "/blog-us-soccer-age-change", "destination": "/blog-us-soccer-age-change.html" },
-    { "source": "/blog-what-age-to-start-soccer", "destination": "/blog-what-age-to-start-soccer.html" },
-    { "source": "/blog-how-to-coach-youth-soccer", "destination": "/blog-how-to-coach-youth-soccer.html" },
-    { "source": "/blog-youth-soccer-season-guide", "destination": "/blog-youth-soccer-season-guide.html" },
-    { "source": "/blog-soccer-ball-size-and-training-apps", "destination": "/blog-soccer-ball-size-and-training-apps.html" },
-    { "source": "/blog-private-training-hanford", "destination": "/blog-private-training-hanford.html" },
-    { "source": "/blog-club-soccer-tryouts-kings-county", "destination": "/blog-club-soccer-tryouts-kings-county.html" },
-    { "source": "/blog-1on1-vs-group-training", "destination": "/blog-1on1-vs-group-training.html" },
-    { "source": "/blog-private-vs-club-soccer-hanford", "destination": "/blog-private-vs-club-soccer-hanford.html" },
-    { "source": "/book", "destination": "/book.html" },
-    { "source": "/winter-camp", "destination": "/winter-camp.html" },
-    { "source": "/free-assessment", "destination": "/book.html" },
-    { "source": "/fresno-soccer-training", "destination": "/fresno-soccer-training.html" },
-    { "source": "/blog-youth-soccer-training-visalia", "destination": "/blog-youth-soccer-training-visalia.html" },
-    { "source": "/blog-finding-soccer-training-fresno", "destination": "/blog-finding-soccer-training-fresno.html" },
-    { "source": "/partner-training", "destination": "/partner-training.html" },
-    { "source": "/tulare-soccer-training", "destination": "/tulare-soccer-training.html" },
-    { "source": "/free-ball-mastery-guide", "destination": "/free-ball-mastery-guide.html" },
-    { "source": "/first-session", "destination": "/first-session.html" },
-    { "source": "/gear", "destination": "/gear.html" },
-    { "source": "/blog-winter-soccer-camp-hanford-visalia", "destination": "/blog-winter-soccer-camp-hanford-visalia.html" }
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/methodology",
+      "destination": "/methodology.html"
+    },
+    {
+      "source": "/coach",
+      "destination": "/coach.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/hanford-soccer-training",
+      "destination": "/hanford-soccer-training.html"
+    },
+    {
+      "source": "/visalia-soccer-training",
+      "destination": "/visalia-soccer-training.html"
+    },
+    {
+      "source": "/lemoore-soccer-training",
+      "destination": "/lemoore-soccer-training.html"
+    },
+    {
+      "source": "/private-soccer-training-hanford",
+      "destination": "/private-soccer-training-hanford.html"
+    },
+    {
+      "source": "/blog-training-locations",
+      "destination": "/blog-training-locations.html"
+    },
+    {
+      "source": "/blog-us-soccer-age-change",
+      "destination": "/blog-us-soccer-age-change.html"
+    },
+    {
+      "source": "/blog-what-age-to-start-soccer",
+      "destination": "/blog-what-age-to-start-soccer.html"
+    },
+    {
+      "source": "/blog-how-to-coach-youth-soccer",
+      "destination": "/blog-how-to-coach-youth-soccer.html"
+    },
+    {
+      "source": "/blog-youth-soccer-season-guide",
+      "destination": "/blog-youth-soccer-season-guide.html"
+    },
+    {
+      "source": "/blog-soccer-ball-size-and-training-apps",
+      "destination": "/blog-soccer-ball-size-and-training-apps.html"
+    },
+    {
+      "source": "/blog-private-training-hanford",
+      "destination": "/blog-private-training-hanford.html"
+    },
+    {
+      "source": "/blog-club-soccer-tryouts-kings-county",
+      "destination": "/blog-club-soccer-tryouts-kings-county.html"
+    },
+    {
+      "source": "/blog-1on1-vs-group-training",
+      "destination": "/blog-1on1-vs-group-training.html"
+    },
+    {
+      "source": "/blog-private-vs-club-soccer-hanford",
+      "destination": "/blog-private-vs-club-soccer-hanford.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/winter-camp",
+      "destination": "/winter-camp.html"
+    },
+    {
+      "source": "/free-assessment",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/fresno-soccer-training",
+      "destination": "/fresno-soccer-training.html"
+    },
+    {
+      "source": "/blog-youth-soccer-training-visalia",
+      "destination": "/blog-youth-soccer-training-visalia.html"
+    },
+    {
+      "source": "/blog-finding-soccer-training-fresno",
+      "destination": "/blog-finding-soccer-training-fresno.html"
+    },
+    {
+      "source": "/partner-training",
+      "destination": "/partner-training.html"
+    },
+    {
+      "source": "/tulare-soccer-training",
+      "destination": "/tulare-soccer-training.html"
+    },
+    {
+      "source": "/free-ball-mastery-guide",
+      "destination": "/free-ball-mastery-guide.html"
+    },
+    {
+      "source": "/first-session",
+      "destination": "/first-session.html"
+    },
+    {
+      "source": "/gear",
+      "destination": "/gear.html"
+    },
+    {
+      "source": "/blog-winter-soccer-camp-hanford-visalia",
+      "destination": "/blog-winter-soccer-camp-hanford-visalia.html"
+    },
+    {
+      "source": "/partners",
+      "destination": "/partners.html"
+    },
+    {
+      "source": "/clovis-soccer-training",
+      "destination": "/clovis-soccer-training.html"
+    },
+    {
+      "source": "/selma-soccer-training",
+      "destination": "/selma-soccer-training.html"
+    },
+    {
+      "source": "/kingsburg-soccer-training",
+      "destination": "/kingsburg-soccer-training.html"
+    },
+    {
+      "source": "/exeter-soccer-training",
+      "destination": "/exeter-soccer-training.html"
+    },
+    {
+      "source": "/corcoran-soccer-training",
+      "destination": "/corcoran-soccer-training.html"
+    },
+    {
+      "source": "/club-tryout-prep-hanford-visalia",
+      "destination": "/club-tryout-prep-hanford-visalia.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)\\.html",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/styles.css",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]
 }
-
