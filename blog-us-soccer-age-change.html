@@ -52,7 +52,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
 
   <style>
     /* ── Article page layout ── */
@@ -480,6 +479,7 @@
     gtag('js', new Date());
     gtag('config', 'G-F3X46JNZ7H');
   </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -496,7 +496,7 @@
         <li><a href="methodology.html">Method</a></li>
         <li><a href="coach.html">Coach</a></li>
         <li><a href="blog.html" aria-current="page">Blog</a></li>
-        <li><a href="index.html#cta" class="nav-cta">Book Evaluation</a></li>
+        <li><a href="book.html" class="nav-cta">BOOK A SESSION</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
         <span></span><span></span><span></span>
@@ -507,7 +507,7 @@
       <a href="methodology.html">Method</a>
       <a href="coach.html">Coach</a>
       <a href="blog.html">Blog</a>
-      <a href="index.html#cta">Book Free Evaluation →</a>
+      <a href="book.html">BOOK A SESSION →</a>
     </nav>
   </header>
 
@@ -665,9 +665,9 @@
 
           <div class="article-cta-inline">
             <div class="article-cta-inline-title">Get Your Player Ready Before the Change</div>
-            <p class="article-cta-inline-body">Book a free 30-minute evaluation at Valley Roots Soccer. Your player gets a full technical assessment and you leave knowing exactly what they need to develop — technical skills, scanning habits, game intelligence. Whether the new system helps or challenges your player, the answer is the same: build the technical foundation now.</p>
-            <a href="index.html#cta" class="btn btn-white">
-              Book Free Evaluation
+            <p class="article-cta-inline-body">Book a 60-minute session at Valley Roots Soccer. Your player gets a full technical assessment and you leave knowing exactly what they need to develop — technical skills, scanning habits, game intelligence. Whether the new system helps or challenges your player, the answer is the same: build the technical foundation now.</p>
+            <a href="book.html" class="btn btn-white">
+              BOOK A SESSION
               <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -686,9 +686,9 @@
         <aside class="article-sidebar a-right">
 
           <div class="sidebar-cta">
-            <div class="sidebar-cta-title">Free Evaluation</div>
-            <p>Get your player technically prepared before the new age groups take effect. 30 minutes, no commitment.</p>
-            <a href="index.html#cta" class="sidebar-cta-btn">
+            <div class="sidebar-cta-title">60-Minute Session</div>
+            <p>Book a paid 60-minute session to prepare your player for the new age groups.</p>
+            <a href="book.html" class="sidebar-cta-btn">
               Book Now
               <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -732,7 +732,7 @@
           <div class="sidebar-widget">
             <div class="sidebar-widget-title">Resources</div>
             <div class="sidebar-widget-rule"></div>
-            <p style="font-size:12px;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:12px;">Learn more from authoritative sources:</p>
+            <p style="font-size:12px;color:rgba(243,240,231,0.84);line-height:1.6;margin-bottom:12px;">Learn more from authoritative sources:</p>
             <a href="https://www.ussoccer.com" class="sidebar-link" target="_blank" rel="noopener">
               U.S. Soccer Official
               <span class="sidebar-link-arrow" aria-hidden="true">→</span>
@@ -807,7 +807,7 @@
         <li><a href="methodology.html">Method</a></li>
         <li><a href="coach.html">Coach</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#cta">Contact</a></li>
+        <li><a href="book.html">Contact</a></li>
       </ul>
       <div style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
         <a href="tel:+18058850255" style="font-size:12px;color:rgba(255,255,255,0.3);">(805) 885-0255</a>
@@ -821,9 +821,9 @@
   </footer>
 
   <!-- ============ STICKY CTA ============ -->
-  <div id="sticky-cta" aria-label="Book a free evaluation">
-    <a href="index.html#cta">
-      Book Your Free Evaluation
+  <div id="sticky-cta" aria-label="Book a 60-minute session">
+    <a href="book.html">
+      Book a 60-minute session
       <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -882,7 +882,7 @@
     'use strict';
     document.querySelectorAll('a[href*="#cta"], .nav-cta, #sticky-cta a').forEach(function (el) {
       el.addEventListener('click', function () {
-        gtag('event', 'click', { event_category: 'cta', event_label: 'book_evaluation_click', value: 1 });
+        gtag('event', 'click', { event_category: 'cta', event_label: 'book_session_click', value: 1 });
       });
     });
     document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {

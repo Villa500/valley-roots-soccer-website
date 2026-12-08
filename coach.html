@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coach Jesus | Valley Roots Soccer Hanford CA</title>
-  <meta name="description" content="Coach Jesus brings Ajax TIPS methodology and City SC Kings County coaching experience to private soccer training in Hanford, CA. Book your 1-on-1 session today.">
+  <meta name="description" content="Coach Jesus brings Ajax TIPS methodology and past youth and club coaching experience in Kings County to private soccer training in Hanford, CA. Book your 1-on-1 session today.">
   <meta name="keywords" content="Coach Jesus Valley Roots, soccer coach Hanford CA, youth soccer coach, 1-on-1 soccer coaching, Ajax methodology coach, Kings County soccer coach">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Coach Jesus, Valley Roots Soccer">
@@ -27,7 +27,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
 
   <style>
     /* ── Philosophy ── */
@@ -121,6 +120,8 @@
     }
 
     .cs {
+      min-width: 0;
+      overflow-wrap: anywhere;
       background: var(--black);
       padding: 28px 32px;
     }
@@ -400,7 +401,7 @@
       #inner-cta { padding: 80px 32px; }
       .philosophy-inner { grid-template-columns: 1fr; gap: 48px; }
       .field-viz { display: none; }
-      .coach-stats { grid-template-columns: repeat(2, 1fr); }
+      .coach-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .programs-grid { grid-template-columns: 1fr; }
     }
 
@@ -408,11 +409,11 @@
       #philosophy, #experience, #why-individual, #programs { padding: 80px 24px; }
       #inner-cta { padding: 72px 24px; }
       .reasons-grid { grid-template-columns: 1fr; }
-      .coach-stats { grid-template-columns: repeat(2, 1fr); }
+      .coach-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 480px) {
-      .coach-stats { grid-template-columns: 1fr 1fr; }
+      .coach-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -423,6 +424,7 @@
     gtag('js', new Date());
     gtag('config', 'G-F3X46JNZ7H');
   </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -439,7 +441,7 @@
         <li><a href="methodology.html">Method</a></li>
         <li><a href="coach.html">Coach</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#cta" class="nav-cta">Book Evaluation</a></li>
+        <li><a href="book.html" class="nav-cta">BOOK A SESSION</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
         <span></span><span></span><span></span>
@@ -450,7 +452,7 @@
       <a href="methodology.html">Method</a>
       <a href="coach.html">Coach</a>
       <a href="blog.html">Blog</a>
-      <a href="index.html#cta">Book Free Evaluation →</a>
+      <a href="book.html">BOOK A SESSION →</a>
     </nav>
   </header>
 
@@ -476,7 +478,7 @@
           <div class="b-dot" aria-hidden="true"></div>
           <div class="b-item"><span class="b-num">1-ON-1</span><div class="b-meta"><span class="b-label">Session Format</span><span class="b-sub">Individual Training</span></div></div>
           <div class="b-dot" aria-hidden="true"></div>
-          <div class="b-item"><span class="b-num">U8</span><div class="b-meta"><span class="b-label">Competitive Team</span><span class="b-sub">Currently Coaching</span></div></div>
+          <div class="b-item"><span class="b-num">U8?U12</span><div class="b-meta"><span class="b-label">Age Focus</span><span class="b-sub">Player Development</span></div></div>
           <div class="b-dot" aria-hidden="true"></div>
           <div class="b-item"><span class="b-num">AJAX</span><div class="b-meta"><span class="b-label">Methodology</span><span class="b-sub">Amsterdam System</span></div></div>
           <div class="b-dot" aria-hidden="true"></div>
@@ -488,7 +490,7 @@
           <div class="b-dot" aria-hidden="true"></div>
           <div class="b-item"><span class="b-num">1-ON-1</span><div class="b-meta"><span class="b-label">Session Format</span><span class="b-sub">Individual Training</span></div></div>
           <div class="b-dot" aria-hidden="true"></div>
-          <div class="b-item"><span class="b-num">U8</span><div class="b-meta"><span class="b-label">Competitive Team</span><span class="b-sub">Currently Coaching</span></div></div>
+          <div class="b-item"><span class="b-num">U8?U12</span><div class="b-meta"><span class="b-label">Age Focus</span><span class="b-sub">Player Development</span></div></div>
           <div class="b-dot" aria-hidden="true"></div>
           <div class="b-item"><span class="b-num">AJAX</span><div class="b-meta"><span class="b-label">Methodology</span><span class="b-sub">Amsterdam System</span></div></div>
           <div class="b-dot" aria-hidden="true"></div>
@@ -512,8 +514,8 @@
             <p>On top of that, coaches are specializing players too early and skipping athletic development entirely. Kids are labeled as strikers or defenders before their bodies are even ready. The athletic base that soccer skills are supposed to be built on, balance, coordination, agility, change of direction, is just not being addressed.</p>
             <p>I started Valley Roots to fix that. The Ajax model builds complete athletes who understand the game deeply. I apply it individually because that is the only way to correct technique in real time, give every touch the attention it deserves, and build a customized plan around what each player actually needs.</p>
           </div>
-          <a href="index.html#cta" class="btn btn-dark">
-            Book Free Evaluation
+          <a href="book.html" class="btn btn-dark">
+            BOOK A SESSION
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -568,7 +570,7 @@
         <div class="a-up">
           <div class="eyebrow light">Background</div>
           <h2 class="experience-h2" id="experience-h2">10+ Years.<br><span class="stroke">One Focus.</span></h2>
-          <p class="experience-body">I currently coach a competitive U8 team using Ajax TIPS methodology as the development foundation. Seeing how that system transforms players at the team level is what convinced me to apply it individually. In a 1-on-1 session I can correct technique in real time, adjust the difficulty mid-drill, and give a player the kind of focused attention that a team practice simply cannot provide. Every player I work with gets a customized progression built around where they are, what they need next, and how they are responding to training.</p>
+          <p class="experience-body">I bring more than 10 years of Central Valley youth and club coaching experience, including former club head coach experience in Kings County. That background shaped the Ajax TIPS approach I now apply in individual training. In a 1-on-1 session I can correct technique in real time, adjust the difficulty mid-drill, and give a player the kind of focused attention that a team practice simply cannot provide. Every player I work with gets a customized progression built around where they are, what they need next, and how they are responding to training.</p>
         </div>
 
         <div class="coach-stats a-up d2">
@@ -577,8 +579,8 @@
             <div class="cs-label">Years Coaching</div>
           </div>
           <div class="cs">
-            <div class="cs-num">U8</div>
-            <div class="cs-label">Current Competitive Team</div>
+            <div class="cs-num">U8?U12</div>
+            <div class="cs-label">Player Age Focus</div>
           </div>
           <div class="cs">
             <div class="cs-num">1:1</div>
@@ -642,8 +644,8 @@
 
           <div class="program-card featured">
             <div class="program-tag">Most Popular</div>
-            <div class="program-name">Evaluation Session</div>
-            <div class="program-duration">30 Minutes · Free</div>
+            <div class="program-name">60-Minute Training Session</div>
+            <div class="program-duration">60 Minutes ? Paid Session</div>
             <div class="program-rule"></div>
             <p class="program-body">The starting point for every Valley Roots player. See the training style, understand what we focus on, and find out exactly what your player needs to develop.</p>
             <ul class="program-includes">
@@ -684,15 +686,15 @@
     </section>
 
     <!-- ============ INNER CTA ============ -->
-    <section id="inner-cta" aria-label="Book a free evaluation">
+    <section id="inner-cta" aria-label="Book a 60-minute session">
       <div class="inner-cta-content a-up">
         <div class="eyebrow light" style="justify-content:center;">Get Started</div>
         <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,6vw,84px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:0.92;letter-spacing:-0.02em;margin-bottom:20px;">
-          Book Your<br><span style="-webkit-text-stroke:2px var(--white);color:transparent;">Free Evaluation</span>
+          Book Your<br><span style="-webkit-text-stroke:2px var(--white);color:transparent;">60-Minute Session</span>
         </h2>
-        <p style="font-size:16px;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.75;margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto;">30 minutes. No commitment. See exactly what Valley Roots works on — and leave with a clear picture of your player's development path.</p>
-        <a href="index.html#cta" class="btn btn-white">
-          Book Free Evaluation
+        <p style="font-size:16px;font-weight:300;color:rgba(243,240,231,0.84);line-height:1.75;margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto;">Book a paid 60-minute session to see how Valley Roots develops your player — and leave with a clear picture of your player's development path.</p>
+        <a href="book.html" class="btn btn-white">
+          BOOK A SESSION
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -714,7 +716,7 @@
         <li><a href="methodology.html">Method</a></li>
         <li><a href="coach.html">Coach</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#cta">Contact</a></li>
+        <li><a href="book.html">Contact</a></li>
       </ul>
       <div style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
         <a href="tel:+18058850255" style="font-size:12px;color:rgba(255,255,255,0.3);">(805) 885-0255</a>
@@ -728,9 +730,9 @@
   </footer>
 
   <!-- ============ STICKY CTA ============ -->
-  <div id="sticky-cta" aria-label="Book a free evaluation">
-    <a href="index.html#cta">
-      Book Your Free Evaluation
+  <div id="sticky-cta" aria-label="Book a 60-minute session">
+    <a href="book.html">
+      Book a 60-minute session
       <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -789,7 +791,7 @@
     'use strict';
     document.querySelectorAll('a[href*="#cta"], .nav-cta, #sticky-cta a').forEach(function (el) {
       el.addEventListener('click', function () {
-        gtag('event', 'click', { event_category: 'cta', event_label: 'book_evaluation_click', value: 1 });
+        gtag('event', 'click', { event_category: 'cta', event_label: 'book_session_click', value: 1 });
       });
     });
     document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {

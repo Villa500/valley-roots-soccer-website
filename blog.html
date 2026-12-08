@@ -27,7 +27,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
 
   <style>
     /* ── Featured Post ── */
@@ -338,6 +337,7 @@
     gtag('js', new Date());
     gtag('config', 'G-F3X46JNZ7H');
   </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -354,7 +354,7 @@
         <li><a href="methodology.html">Method</a></li>
         <li><a href="coach.html">Coach</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#cta" class="nav-cta">Book Evaluation</a></li>
+        <li><a href="book.html" class="nav-cta">BOOK A SESSION</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-drawer">
         <span></span><span></span><span></span>
@@ -365,7 +365,7 @@
       <a href="methodology.html">Method</a>
       <a href="coach.html">Coach</a>
       <a href="blog.html">Blog</a>
-      <a href="index.html#cta">Book Free Evaluation →</a>
+      <a href="book.html">BOOK A SESSION →</a>
     </nav>
   </header>
 
@@ -606,7 +606,7 @@
           <p class="newsletter-sub">Training insights, methodology breakdowns, and parent guides — sent directly to you. No spam. Unsubscribe anytime.</p>
         </div>
         <div class="a-right">
-          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.35);line-height:1.7;margin-bottom:24px;">Join parents from Hanford, Lemoore, and Visalia who follow Valley Roots for development insights.</p>
+          <p style="font-size:13px;font-weight:300;color:rgba(243,240,231,0.84);line-height:1.7;margin-bottom:24px;">Join parents from Hanford, Lemoore, and Visalia who follow Valley Roots for development insights.</p>
           <form class="newsletter-form" action="#" method="POST" novalidate>
             <input
               type="email"
@@ -643,7 +643,7 @@
         <li><a href="methodology.html">Method</a></li>
         <li><a href="coach.html">Coach</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#cta">Contact</a></li>
+        <li><a href="book.html">Contact</a></li>
       </ul>
       <div style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
         <a href="tel:+18058850255" style="font-size:12px;color:rgba(255,255,255,0.3);">(805) 885-0255</a>
@@ -657,9 +657,9 @@
   </footer>
 
   <!-- ============ STICKY CTA ============ -->
-  <div id="sticky-cta" aria-label="Book a free evaluation">
-    <a href="index.html#cta">
-      Book Your Free Evaluation
+  <div id="sticky-cta" aria-label="Book a 60-minute session">
+    <a href="book.html">
+      Book a 60-minute session
       <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 7.5h9M12 7.5L8.5 4M12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -726,7 +726,7 @@
     'use strict';
     document.querySelectorAll('a[href*="#cta"], .nav-cta, #sticky-cta a').forEach(function (el) {
       el.addEventListener('click', function () {
-        gtag('event', 'click', { event_category: 'cta', event_label: 'book_evaluation_click', value: 1 });
+        gtag('event', 'click', { event_category: 'cta', event_label: 'book_session_click', value: 1 });
       });
     });
     document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {

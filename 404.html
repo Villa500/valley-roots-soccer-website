@@ -118,6 +118,7 @@
     gtag('js', new Date());
     gtag('config', 'G-F3X46JNZ7H');
   </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -150,7 +151,7 @@
     'use strict';
     document.querySelectorAll('a[href*="#cta"], .nav-cta, #sticky-cta a').forEach(function (el) {
       el.addEventListener('click', function () {
-        gtag('event', 'click', { event_category: 'cta', event_label: 'book_evaluation_click', value: 1 });
+        gtag('event', 'click', { event_category: 'cta', event_label: 'book_session_click', value: 1 });
       });
     });
     document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
