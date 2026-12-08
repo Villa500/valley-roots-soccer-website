@@ -1,12 +1,8 @@
-# robots.txt — Valley Roots Soccer
-# UPDATE: Replace domain with your actual domain
+# Valley Roots Soccer robots.txt
 
 User-agent: *
 Allow: /
 
-# Block access to any potential admin or draft paths
 Disallow: /drafts/
-Disallow: /.netlify/
 
-# Sitemap location — tells Google and Bing where to find it
 Sitemap: https://valleyrootssoccer.com/sitemap.xml
