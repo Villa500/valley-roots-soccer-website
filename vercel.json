@@ -1,4 +1,4 @@
-{
+﻿{
   "cleanUrls": true,
   "rewrites": [
     { "source": "/about", "destination": "/about.html" },
@@ -27,7 +27,10 @@
     { "source": "/blog-finding-soccer-training-fresno", "destination": "/blog-finding-soccer-training-fresno.html" },
     { "source": "/partner-training", "destination": "/partner-training.html" },
     { "source": "/tulare-soccer-training", "destination": "/tulare-soccer-training.html" },
-    { "source": "/free-ball-mastery-guide", "destination": "/free-ball-mastery-guide.html" }
+    { "source": "/free-ball-mastery-guide", "destination": "/free-ball-mastery-guide.html" },
+    { "source": "/first-session", "destination": "/first-session.html" },
+    { "source": "/gear", "destination": "/gear.html" },
+    { "source": "/blog-winter-soccer-camp-hanford-visalia", "destination": "/blog-winter-soccer-camp-hanford-visalia.html" }
   ],
   "headers": [
     {
@@ -49,3 +52,4 @@
     }
   ]
 }
+

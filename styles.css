@@ -1,5 +1,5 @@
-/* ================================================================
-   VALLEY ROOTS SOCCER — Shared Stylesheet
+﻿/* ================================================================
+   VALLEY ROOTS SOCCER â€” Shared Stylesheet
    styles.css
 ================================================================ */
 
@@ -835,7 +835,7 @@ h1.page-hero-h1 {
   background: var(--white);
 }
 
-/* ── Step indicator ── */
+/* â”€â”€ Step indicator â”€â”€ */
 .booking-steps {
   display: flex;
   align-items: center;
@@ -903,7 +903,7 @@ h1.page-hero-h1 {
   transform: rotate(45deg);
 }
 
-/* ── Step 1: Form card ── */
+/* â”€â”€ Step 1: Form card â”€â”€ */
 .booking-form-card {
   max-width: 680px;
   margin: 0 auto;
@@ -969,7 +969,7 @@ h1.page-hero-h1 {
   line-height: 1.6;
 }
 
-/* ── Step 2: Calendly card ── */
+/* â”€â”€ Step 2: Calendly card â”€â”€ */
 .booking-calendly-card {
   max-width: 900px;
   margin: 0 auto;
@@ -1031,7 +1031,7 @@ h1.page-hero-h1 {
 
 .btn-back:hover { color: var(--dark); }
 
-/* ── Responsive ── */
+/* â”€â”€ Responsive â”€â”€ */
 @media (max-width: 768px) {
   .booking-form-col        { padding: 44px 28px; }
   .calendly-card-header    { padding: 36px 28px 28px; }
@@ -1759,7 +1759,7 @@ h1.page-hero-h1 {
 }
 
 .vrs-pricing-features li::before {
-  content: '✓';
+  content: 'âœ“';
   position: absolute;
   left: 0;
   color: #22c55e;
@@ -1875,6 +1875,26 @@ div.ball-size-card-label { color:#141512 !important; font-weight:700; }
 @media (max-width:768px) { body { padding-bottom:88px; } }
 
 /* === VRS FINAL WCAG CONTRAST OVERRIDES === */
+/* Accent text on cream uses a darker terracotta to meet WCAG AA. */
+body:not(.dark) .eyebrow,
+.keyword-tag,
+.mins,
+.touch-stat-number.accent,
+.timeline-marker,
+.position-card-sub,
+.rae-card-label,
+.age-card-range,
+.season-card-dates {
+  color: #9E4720 !important;
+}
+/* Preserve the brighter accent where the same labels sit on charcoal panels. */
+.hero .eyebrow,
+.dark .eyebrow,
+.section[style*="background:#141512"] .section-kicker,
+.day-card .day-label,
+.tip b {
+  color: #D97447 !important;
+}
 p.article-cta-inline-body,
 .article-cta-inline p,
 p.lp-cta-inline-body,
@@ -1944,3 +1964,4 @@ div.article-cta-inline-title{color:#141512!important;background:#D97447;padding:
 .ball-size-card-s5 div.ball-size-card-label{color:#141512!important;font-weight:800!important}
 div.lp-proof-label{color:#F3F0E7!important}
 .hero-copy{color:#141512!important}
+
