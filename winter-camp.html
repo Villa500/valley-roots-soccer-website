@@ -27,7 +27,7 @@
         "organizer": { "@type": "Organization", "name": "Valley Roots Soccer", "url": "https://valleyrootssoccer.com/" },
         "offers": [
           { "@type": "Offer", "name": "Early Bird (1 Player)", "price": "95", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/hanford-winter-camp-2026", "availability": "https://schema.org/InStock" },
-          { "@type": "Offer", "name": "Sibling / Teammate Rate", "price": "85", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026", "availability": "https://schema.org/InStock" }
+          { "@type": "Offer", "name": "Sibling / Teammate Rate (2nd+ player, same family)", "price": "85", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/hanford-winter-camp-2026", "availability": "https://schema.org/InStock" }
         ]
       },
       {
@@ -41,8 +41,8 @@
         "location": { "@type": "Place", "name": "Visalia, California", "address": { "@type": "PostalAddress", "addressLocality": "Visalia", "addressRegion": "CA", "addressCountry": "US" } },
         "organizer": { "@type": "Organization", "name": "Valley Roots Soccer", "url": "https://valleyrootssoccer.com/" },
         "offers": [
-          { "@type": "Offer", "name": "Early Bird (1 Player)", "price": "95", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/hanford-winter-camp-2026", "availability": "https://schema.org/InStock" },
-          { "@type": "Offer", "name": "Sibling / Teammate Rate", "price": "85", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026", "availability": "https://schema.org/InStock" }
+          { "@type": "Offer", "name": "Early Bird (1 Player)", "price": "95", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026", "availability": "https://schema.org/InStock" },
+          { "@type": "Offer", "name": "Sibling / Teammate Rate (2nd+ player, same family)", "price": "85", "priceCurrency": "USD", "url": "https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026", "availability": "https://schema.org/InStock" }
         ]
       }
     ]
@@ -82,6 +82,7 @@
     .day-card ul { margin:14px 0 0; padding-left:19px; }
     .day-card li { padding:5px 0; line-height:1.55; }
     .price-card { display:flex; flex-direction:column; }
+    .city-label { margin:30px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--ink); font:800 13px Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
     .price-card.featured { background:var(--accent); }
     .price { margin:2px 0 22px!important; font:900 clamp(48px,7vw,76px)/1 'Barlow Condensed',sans-serif; }
     .price-card.featured .price { color:var(--ink); }
@@ -133,12 +134,18 @@
       </div>
     </section>
     <section class="section" id="pricing">
-      <div class="section-kicker">Reserve a place</div><h2>PRICING &amp;<br>INSTANT CHECKOUT.</h2>
+      <div class="section-kicker">Reserve a place</div><h2>PICK YOUR CITY.<br>THEN YOUR SEAT.</h2>
+      <p class="city-label">Camp #1 — Hanford · Mon–Wed, Dec 21–23</p>
       <div class="pricing-grid">
-        <article class="price-card"><h3>Early Bird (1 Player)</h3><p class="price">$95</p><a class="cta" href="https://cal.com/valley-roots-soccer-u0gi9m/hanford-winter-camp-2026"><span>REGISTER — $95</span><span class="arrow" aria-hidden="true">→</span></a></article>
-        <article class="price-card featured"><h3>Sibling / Teammate Rate</h3><p class="price">$85 <small style="font:700 18px Inter,sans-serif;">/ player</small></p><a class="cta" href="https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026"><span>REGISTER — $85 / PLAYER</span><span class="arrow" aria-hidden="true">→</span></a></article>
+        <article class="price-card featured"><h3>Early Bird — 1 Player</h3><p class="price">$95</p><p>3 days · 2 hours a day · U8–U12</p><a class="cta" href="https://cal.com/valley-roots-soccer-u0gi9m/hanford-winter-camp-2026" aria-label="Register for Hanford Winter Camp, Early Bird $95"><span>REGISTER HANFORD — $95</span><span class="arrow" aria-hidden="true">→</span></a></article>
+        <article class="price-card"><h3>Sibling / Teammate</h3><p class="price">$85 <small style="font:700 18px Inter,sans-serif;">/ player</small></p><p>2nd+ player, same family, same Hanford camp</p><a class="cta" href="https://cal.com/valley-roots-soccer-u0gi9m/hanford-winter-camp-2026" aria-label="Register a sibling or teammate for Hanford Winter Camp, $85 per player"><span>REGISTER HANFORD — $85 / PLAYER</span><span class="arrow" aria-hidden="true">→</span></a></article>
       </div>
-      <p class="rate-note">Regular rate $110 after Dec 18. Questions? Call/Text <a href="tel:+18058850255">(805) 885-0255</a></p>
+      <p class="city-label">Camp #2 — Visalia · Mon–Wed, Dec 28–30</p>
+      <div class="pricing-grid">
+        <article class="price-card featured"><h3>Early Bird — 1 Player</h3><p class="price">$95</p><p>3 days · 2 hours a day · U8–U12</p><a class="cta" href="https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026" aria-label="Register for Visalia Winter Camp, Early Bird $95"><span>REGISTER VISALIA — $95</span><span class="arrow" aria-hidden="true">→</span></a></article>
+        <article class="price-card"><h3>Sibling / Teammate</h3><p class="price">$85 <small style="font:700 18px Inter,sans-serif;">/ player</small></p><p>2nd+ player, same family, same Visalia camp</p><a class="cta" href="https://cal.com/valley-roots-soccer-u0gi9m/visalia-winter-camp-2026" aria-label="Register a sibling or teammate for Visalia Winter Camp, $85 per player"><span>REGISTER VISALIA — $85 / PLAYER</span><span class="arrow" aria-hidden="true">→</span></a></article>
+      </div>
+      <p class="rate-note">Both buttons open that city's camp page — one checkout, one seat, 16 players max per camp. Early Bird closes Fri Dec 18. Sibling/teammate rate is $85 per player for the 2nd player from the same family at the same camp: book that player on the same city page and reply to your confirmation so the $85 sibling rate gets applied. Regular rate $110 after Dec 18. Questions? Call/Text <a href="tel:+180****0255">(805) 885-0255</a></p>
     </section>
 
     <section class="section" id="camp-faq"><div class="section-kicker">Common questions</div><h2>WINTER CAMP FAQ</h2><article class="day-card"><h3>Where are the Winter Break Camps held?</h3><p>The three-day camps are held in Hanford from December 21-23 and in Visalia from December 28-30, 2026. Both run from 9:00 AM to 11:00 AM.</p></article><article class="day-card"><h3>What ages can attend and what will players practice?</h3><p>The camp is for U8-U12 players. The three-day curriculum covers first touch and ball mastery, 1v1 confidence and finishing, game IQ, and small-sided play.</p></article><article class="day-card"><h3>How much does camp cost?</h3><p>The early bird rate is $95 per player. The sibling and teammate rate is $85 per player. The regular rate is $110 after December 18.</p></article></section>
