@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F3F0E7">
+  <title>Winter Technical Academy | Valley Roots Soccer</title>
+  <meta name="description" content="Four weekly 60-minute January soccer sessions for U8-U12 players. Pods of up to eight. $160 per month in Hanford or Visalia by arrangement.">
+  <link rel="canonical" href="https://valleyrootssoccer.com/academy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --cream:#F3F0E7; --ink:#141512; --dark:#141512; --mid:#41423C; --grey:#64655C; --light:#D8D3C6; --white:#F3F0E7; --accent:#D97447; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .home-nav { height:72px; position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,5vw,72px); background:var(--cream); border-bottom:1px solid var(--ink); }
+    .home-nav img { width:150px; height:auto; }
+    .home-links { display:flex; align-items:center; gap:clamp(14px,3vw,36px); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .home-links a:hover,.home-footer a:hover { color:var(--accent); }
+    .hamburger { display:none; min-width:44px; min-height:44px; align-items:center; justify-content:center; background:transparent; border:1px solid var(--ink); font-size:20px; }
+    #mobile-menu[hidden] { display:none!important; }
+    #mobile-menu:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+    #mobile-menu a { min-height:44px; display:inline-flex; align-items:center; padding:10px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .hero { padding:clamp(38px,7vw,90px) clamp(22px,8vw,120px) 65px; }
+    .hero-top { display:block; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:12px 0; font-size:11px; letter-spacing:.16em; font-weight:700; }
+    .hero h1 { max-width:1200px; margin:clamp(25px,5vw,66px) 0 14px; font:900 clamp(78px,16vw,210px)/.8 'Barlow Condensed',sans-serif; letter-spacing:-.035em; }
+    .tl-stamp { margin:22px 0 22px 7px; background:var(--accent); color:var(--ink); font:900 17px 'Barlow Condensed',sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:8px 16px; transform:rotate(-3deg); display:inline-block; border:1px solid var(--ink); }
+    .hero-copy { max-width:760px; color:#141512; font-size:clamp(16px,2vw,20px); line-height:1.65; margin:12px 0 0; }
+    .section { padding:clamp(55px,8vw,100px) clamp(22px,8vw,120px); }
+    .section-kicker { font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+    .section h2 { margin:12px 0 34px; font:900 clamp(48px,8vw,100px)/.88 'Barlow Condensed',sans-serif; letter-spacing:-.02em; }
+    .camp-grid,.day-grid,.pricing-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .camp-card,.day-card,.price-card { border:1px solid var(--ink); padding:clamp(22px,3vw,34px); background:var(--cream); }
+    .camp-card h3,.day-card h3,.price-card h3 { margin:0 0 12px; font:900 clamp(25px,3vw,34px)/1 'Barlow Condensed',sans-serif; text-transform:uppercase; }
+    .camp-card p,.day-card p,.price-card p { margin:9px 0; line-height:1.65; }
+    .camp-card .camp-time { font-weight:700; }
+    .pods { margin-top:14px; padding-top:12px; border-top:1px solid var(--ink); font-size:13px; font-weight:700; }
+    .day-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .day-card { min-height:100%; }
+    .day-card .day-label { color:var(--accent); font:900 18px 'Barlow Condensed',sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .day-card ul { margin:14px 0 0; padding-left:19px; }
+    .day-card li { padding:5px 0; line-height:1.55; }
+    .price-card { display:flex; flex-direction:column; }
+    .city-label { margin:30px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--ink); font:800 13px Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    .price-card.featured { background:var(--accent); }
+    .price { margin:2px 0 22px!important; font:900 clamp(48px,7vw,76px)/1 'Barlow Condensed',sans-serif; }
+    .price-card.featured .price { color:var(--ink); }
+    .cta { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:auto; padding:5px 5px 5px 18px; border:1px solid var(--ink); background:var(--ink); color:var(--cream); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .cta .arrow { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; background:var(--accent); color:var(--ink); font-size:23px; }
+    .featured .cta { background:var(--cream); color:var(--ink); }
+    .featured .cta .arrow { background:var(--ink); color:var(--cream); }
+    .rate-note { margin:20px 0 0; padding:17px 20px; border:1px solid var(--ink); font-size:14px; line-height:1.7; }
+    .rate-note a { min-height:44px; display:inline-flex; align-items:center; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+    .home-footer { display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:40px clamp(22px,8vw,120px); background:var(--cream); border-top:1px solid var(--ink); }
+    .home-footer img { width:150px; margin-bottom:15px; }
+    .home-footer p { color:var(--grey); font-size:12px; line-height:1.6; }
+    .footer-links { display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; align-content:center; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    @media(max-width:760px) { .home-links{display:none}.home-nav .hamburger{display:inline-flex}.hero{padding:30px 22px 48px}.hero h1{font-size:clamp(56px,16vw,96px);letter-spacing:-.06em}.hero-top{font-size:9px}.camp-grid,.day-grid,.pricing-grid{grid-template-columns:1fr}.home-footer{grid-template-columns:1fr} }
+    .hero h1 { font-size:clamp(52px,12vw,154px); }
+    .price-card p:last-of-type { margin-bottom:20px; }
+    .day-card .day-label { color:#9E4720; }
+    #academy-camp p a { text-decoration:underline; }
+    #academy-camp .cta { width:fit-content; margin-top:20px; }
+    @media(max-width:760px) {
+      .hero h1 { font-size:clamp(38px,11vw,84px); }
+      .section h2 { font-size:clamp(34px,8vw,60px); }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3X46JNZ7H"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-F3X46JNZ7H');</script>
+  <style id="wcag-aa-overrides">a[href^="tel:"]{color:#141512!important;font-weight:700!important}</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://valleyrootssoccer.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Winter Technical Academy",
+      "item": "https://valleyrootssoccer.com/academy"
+    }
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Valley Roots Winter Technical Academy - January",
+  "offers": {
+    "@type": "Offer",
+    "price": 160,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/dRmeVddN6bE199H8Wh4800n",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": 160,
+      "priceCurrency": "USD",
+      "billingDuration": "P1M"
+    }
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$160 / month. Billed monthly. Cancel before the next month starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many players are in a pod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eight players max per pod."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does it run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Week of January 4, 2027. Wednesday 4:15-8:00 PM, Friday 4:15-8:00 PM, Saturday 10:30 AM-12:30 PM. Hanford. Visalia by arrangement."
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <nav class="home-nav" aria-label="Main navigation">
+    <a href="index.html" aria-label="Valley Roots Soccer home"><img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png" alt="Valley Roots Soccer logo"></a>
+    <div class="home-links"><a href="index.html#programs">Programs</a><a href="coach.html">Coach</a><a href="methodology.html">Method</a><a href="blog.html">Stories</a><a href="book.html">Book a session</a></div>
+    <button class="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" onclick="const m=document.getElementById('mobile-menu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))"><span></span><span></span><span></span></button>
+  </nav>
+  <div id="mobile-menu" hidden style="padding:12px 22px;background:var(--cream);border-bottom:1px solid var(--ink);"><a href="index.html#programs">Programs</a> · <a href="coach.html">Coach</a> · <a href="methodology.html">Method</a> · <a href="blog.html">Stories</a> · <a href="book.html">Book a session</a></div>
+  <main>
+    <section class="hero">
+      <div class="hero-top">U8-U12</div>
+      <h1>WINTER TECHNICAL ACADEMY</h1>
+      <p class="hero-copy">Four weeks in January. One session a week. Eight players max per pod.</p>
+    </section>
+    <section class="section" aria-labelledby="academy-enrollment">
+      <h2 id="academy-enrollment">JOIN THE ACADEMY</h2>
+      <div class="camp-grid">
+        <article class="price-card featured">
+          <p class="price">$160 / month</p>
+          <p>Billed monthly. Cancel before the next month starts.</p>
+          <p>Four 60-minute sessions, one per week. Eight players max per pod.</p>
+          <a class="cta" href="https://buy.stripe.com/dRmeVddN6bE199H8Wh4800n"><span>Join the academy - $160 / month</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="camp-card">
+          <h3>Session windows</h3>
+          <p><strong>Week of January 4, 2027.</strong></p>
+          <p>Wednesday 4:15-8:00 PM, Friday 4:15-8:00 PM, Saturday 10:30 AM-12:30 PM. Hanford. Visalia by arrangement.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="academy-curriculum">
+      <h2 id="academy-curriculum">4-WEEK CURRICULUM</h2>
+      <div class="camp-grid">
+        <article class="day-card">
+          <div class="day-label">Week 1</div>
+          <h3>First touch and receiving</h3>
+          <p>Directional first touch, tight-space control, receiving under pressure, 2v2 games.</p>
+        </article>
+        <article class="day-card">
+          <div class="day-label">Week 2</div>
+          <h3>1v1 confidence</h3>
+          <p>Body feints, beating a defender, changing pace, King of the Court.</p>
+        </article>
+        <article class="day-card">
+          <div class="day-label">Week 3</div>
+          <h3>Striking and finishing</h3>
+          <p>Clean contact, placement, first-time finishing, rebound reactions.</p>
+        </article>
+        <article class="day-card">
+          <div class="day-label">Week 4</div>
+          <h3>Game IQ and small-sided play</h3>
+          <p>Scanning before the ball arrives, quick combinations, 3v3 and 4v4.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="academy-pods">
+      <h2 id="academy-pods">Why a pod of eight</h2>
+      <p class="hero-copy">Eight keeps the reps coming and gives me time with each player. Everyone gets constant touches on the ball. No lines.</p>
+    </section>
+    <section class="section" aria-labelledby="academy-camp">
+      <h2 id="academy-camp">Coming from camp?</h2>
+      <p class="hero-copy">If your player finished Day 3 of <a href="/winter-camp">Winter Break Camp</a>, the academy is the next step.</p>
+      <a class="cta" href="https://buy.stripe.com/dRmeVddN6bE199H8Wh4800n"><span>Join the academy - $160 / month</span><span class="arrow" aria-hidden="true">→</span></a>
+    </section>
+    <section class="section" aria-labelledby="academy-faq">
+      <h2 id="academy-faq">ACADEMY FAQ</h2>
+      <div class="day-grid">
+        <article class="day-card"><h3>What does it cost?</h3><p>$160 / month. Billed monthly. Cancel before the next month starts.</p></article>
+        <article class="day-card"><h3>How many players are in a pod?</h3><p>Eight players max per pod.</p></article>
+        <article class="day-card"><h3>When does it run?</h3><p>Week of January 4, 2027. Wednesday 4:15-8:00 PM, Friday 4:15-8:00 PM, Saturday 10:30 AM-12:30 PM. Hanford. Visalia by arrangement.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="home-footer"><div><a href="index.html"><img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png" alt="Valley Roots Soccer official logo"></a><p>ROOTED HERE. READY FOR MORE.</p><p><a href="tel:+18058850255">(805) 885-0255</a></p></div><nav class="footer-links" aria-label="Footer"><a href="about.html">About</a><a href="coach.html">Coach</a><a href="methodology.html">Method</a><a href="blog.html">Stories</a><a href="private-soccer-training-hanford.html">Training</a><a href="book.html">Book</a></nav></footer>
+<script>
+// Campaign attribution: carry UTM parameters onto every Cal.com and Stripe checkout link.
+document.addEventListener('DOMContentLoaded', function () {
+  var params = new URLSearchParams(window.location.search);
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var present = keys.filter(function (k) { return params.has(k); });
+  if (!present.length) return;
+  document.querySelectorAll('a[href*="cal.com"], a[href*="buy.stripe.com"]').forEach(function (link) {
+    try {
+      var url = new URL(link.href);
+      present.forEach(function (k) { url.searchParams.append(k, params.get(k)); });
+      link.href = url.href;
+    } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

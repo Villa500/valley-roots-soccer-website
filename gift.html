@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F3F0E7">
+  <title>Soccer Training Gift Certificates | Valley Roots Soccer</title>
+  <meta name="description" content="December 2026 gift certificates for Valley Roots Soccer winter camp and private training for U8-U12 players in Hanford and Visalia.">
+  <link rel="canonical" href="https://valleyrootssoccer.com/gift">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --cream:#F3F0E7; --ink:#141512; --dark:#141512; --mid:#41423C; --grey:#64655C; --light:#D8D3C6; --white:#F3F0E7; --accent:#D97447; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .home-nav { height:72px; position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,5vw,72px); background:var(--cream); border-bottom:1px solid var(--ink); }
+    .home-nav img { width:150px; height:auto; }
+    .home-links { display:flex; align-items:center; gap:clamp(14px,3vw,36px); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .home-links a:hover,.home-footer a:hover { color:var(--accent); }
+    .hamburger { display:none; min-width:44px; min-height:44px; align-items:center; justify-content:center; background:transparent; border:1px solid var(--ink); font-size:20px; }
+    #mobile-menu[hidden] { display:none!important; }
+    #mobile-menu:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+    #mobile-menu a { min-height:44px; display:inline-flex; align-items:center; padding:10px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .hero { padding:clamp(38px,7vw,90px) clamp(22px,8vw,120px) 65px; }
+    .hero-top { display:block; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:12px 0; font-size:11px; letter-spacing:.16em; font-weight:700; }
+    .hero h1 { max-width:1200px; margin:clamp(25px,5vw,66px) 0 14px; font:900 clamp(78px,16vw,210px)/.8 'Barlow Condensed',sans-serif; letter-spacing:-.035em; }
+    .tl-stamp { margin:22px 0 22px 7px; background:var(--accent); color:var(--ink); font:900 17px 'Barlow Condensed',sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:8px 16px; transform:rotate(-3deg); display:inline-block; border:1px solid var(--ink); }
+    .hero-copy { max-width:760px; color:#141512; font-size:clamp(16px,2vw,20px); line-height:1.65; margin:12px 0 0; }
+    .section { padding:clamp(55px,8vw,100px) clamp(22px,8vw,120px); }
+    .section-kicker { font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+    .section h2 { margin:12px 0 34px; font:900 clamp(48px,8vw,100px)/.88 'Barlow Condensed',sans-serif; letter-spacing:-.02em; }
+    .camp-grid,.day-grid,.pricing-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .camp-card,.day-card,.price-card { border:1px solid var(--ink); padding:clamp(22px,3vw,34px); background:var(--cream); }
+    .camp-card h3,.day-card h3,.price-card h3 { margin:0 0 12px; font:900 clamp(25px,3vw,34px)/1 'Barlow Condensed',sans-serif; text-transform:uppercase; }
+    .camp-card p,.day-card p,.price-card p { margin:9px 0; line-height:1.65; }
+    .camp-card .camp-time { font-weight:700; }
+    .pods { margin-top:14px; padding-top:12px; border-top:1px solid var(--ink); font-size:13px; font-weight:700; }
+    .day-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .day-card { min-height:100%; }
+    .day-card .day-label { color:var(--accent); font:900 18px 'Barlow Condensed',sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .day-card ul { margin:14px 0 0; padding-left:19px; }
+    .day-card li { padding:5px 0; line-height:1.55; }
+    .price-card { display:flex; flex-direction:column; }
+    .city-label { margin:30px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--ink); font:800 13px Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    .price-card.featured { background:var(--accent); }
+    .price { margin:2px 0 22px!important; font:900 clamp(48px,7vw,76px)/1 'Barlow Condensed',sans-serif; }
+    .price-card.featured .price { color:var(--ink); }
+    .cta { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:auto; padding:5px 5px 5px 18px; border:1px solid var(--ink); background:var(--ink); color:var(--cream); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .cta .arrow { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; background:var(--accent); color:var(--ink); font-size:23px; }
+    .featured .cta { background:var(--cream); color:var(--ink); }
+    .featured .cta .arrow { background:var(--ink); color:var(--cream); }
+    .rate-note { margin:20px 0 0; padding:17px 20px; border:1px solid var(--ink); font-size:14px; line-height:1.7; }
+    .rate-note a { min-height:44px; display:inline-flex; align-items:center; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+    .home-footer { display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:40px clamp(22px,8vw,120px); background:var(--cream); border-top:1px solid var(--ink); }
+    .home-footer img { width:150px; margin-bottom:15px; }
+    .home-footer p { color:var(--grey); font-size:12px; line-height:1.6; }
+    .footer-links { display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; align-content:center; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    @media(max-width:760px) { .home-links{display:none}.home-nav .hamburger{display:inline-flex}.hero{padding:30px 22px 48px}.hero h1{font-size:clamp(56px,16vw,96px);letter-spacing:-.06em}.hero-top{font-size:9px}.camp-grid,.day-grid,.pricing-grid{grid-template-columns:1fr}.home-footer{grid-template-columns:1fr} }
+    .price-card p:last-of-type { margin-bottom:20px; }
+    .gift-steps { max-width:760px; padding-left:24px; line-height:1.65; }
+    .gift-steps li + li { margin-top:12px; }
+    .gift-steps a { text-decoration:underline; font-weight:700; }
+    @media(min-width:1000px) { .pricing-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3X46JNZ7H"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-F3X46JNZ7H');</script>
+  <style id="wcag-aa-overrides">a[href^="tel:"]{color:#141512!important;font-weight:700!important}</style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://valleyrootssoccer.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Soccer Training Gift Certificates",
+      "item": "https://valleyrootssoccer.com/gift"
+    }
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Winter Camp Gift Pass",
+  "offers": {
+    "@type": "Offer",
+    "price": 95,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/aFaeVdaAU37v2Ljb4p4800k"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "3-Session Private Pack",
+  "offers": {
+    "@type": "Offer",
+    "price": 195,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/00weVd7oI4bz5Xv7Sd4800l"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "5-Session Private Pack",
+  "offers": {
+    "@type": "Offer",
+    "price": 325,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/eVq6oH6kE5fD4Trb4p4800m"
+  }
+}</script>
+</head>
+<body>
+  <nav class="home-nav" aria-label="Main navigation">
+    <a href="index.html" aria-label="Valley Roots Soccer home"><img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png" alt="Valley Roots Soccer logo"></a>
+    <div class="home-links"><a href="index.html#programs">Programs</a><a href="coach.html">Coach</a><a href="methodology.html">Method</a><a href="blog.html">Stories</a><a href="book.html">Book a session</a></div>
+    <button class="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" onclick="const m=document.getElementById('mobile-menu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))"><span></span><span></span><span></span></button>
+  </nav>
+  <div id="mobile-menu" hidden style="padding:12px 22px;background:var(--cream);border-bottom:1px solid var(--ink);"><a href="index.html#programs">Programs</a> · <a href="coach.html">Coach</a> · <a href="methodology.html">Method</a> · <a href="blog.html">Stories</a> · <a href="book.html">Book a session</a></div>
+  <main>
+    <section class="hero">
+      <div class="hero-top">DECEMBER 2026</div>
+      <h1>GIVE THEM <br>THE WORK.</h1>
+      <p class="hero-copy">Gift certificates for Valley Roots training in Hanford and Visalia for U8-U12 players.</p>
+    </section>
+    <section class="section" aria-labelledby="gift-passes">
+      <h2 id="gift-passes">GIFT PASSES</h2>
+      <div class="pricing-grid">
+        <article class="price-card featured">
+          <h3>Winter Camp Gift Pass</h3>
+          <p class="price">$95</p>
+          <p>One player. Three days, two hours a day.</p>
+          <p>Hanford Dec 21-23 or Visalia Dec 28-30, 2026. Cap of 16 players per camp.</p>
+          <a class="cta" href="https://buy.stripe.com/aFaeVdaAU37v2Ljb4p4800k"><span>Buy camp gift pass - $95</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="price-card">
+          <h3>3-Session Private Pack</h3>
+          <p class="price">$195</p>
+          <p>Three 60-minute 1-on-1 sessions at $65 per session.</p>
+          <p>Wednesday, Friday, or Saturday.</p>
+          <a class="cta" href="https://buy.stripe.com/00weVd7oI4bz5Xv7Sd4800l"><span>Buy 3-session pack - $195</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="price-card">
+          <h3>5-Session Private Pack</h3>
+          <p class="price">$325</p>
+          <p>Five 60-minute 1-on-1 sessions at $65 per session.</p>
+          <p>Wednesday, Friday, or Saturday.</p>
+          <a class="cta" href="https://buy.stripe.com/eVq6oH6kE5fD4Trb4p4800m"><span>Buy 5-session pack - $325</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="gift-steps">
+      <h2 id="gift-steps">How a gift pass works</h2>
+      <ol class="gift-steps">
+        <li>You buy the pass here. Payment goes through Stripe.</li>
+        <li>We send you a printable certificate with the recipient's name.</li>
+        <li>The parent texts <a href="sms:+18058850255">(805) 885-0255</a> with the player's age and the city they want.</li>
+        <li>We book the session or camp seat. Training runs Wednesday 4:15-8:00 PM, Friday 4:15-8:00 PM, or Saturday 10:30 AM-12:30 PM.</li>
+      </ol>
+      <p class="rate-note">A gift pass is paid training time. Buying one does not reserve a specific date. We schedule it with you after purchase.</p>
+    </section>
+    <section class="section" aria-labelledby="gift-ages">
+      <h2 id="gift-ages">Who it is for</h2>
+      <p class="hero-copy">U8-U12 players in Hanford, Visalia, Lemoore, and Tulare. Siblings and teammates are welcome.</p>
+    </section>
+  </main>
+  <footer class="home-footer"><div><a href="index.html"><img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png" alt="Valley Roots Soccer official logo"></a><p>ROOTED HERE. READY FOR MORE.</p><p><a href="tel:+18058850255">(805) 885-0255</a></p></div><nav class="footer-links" aria-label="Footer"><a href="about.html">About</a><a href="coach.html">Coach</a><a href="methodology.html">Method</a><a href="blog.html">Stories</a><a href="private-soccer-training-hanford.html">Training</a><a href="book.html">Book</a></nav></footer>
+<script>
+// Campaign attribution: carry UTM parameters onto every Cal.com and Stripe checkout link.
+document.addEventListener('DOMContentLoaded', function () {
+  var params = new URLSearchParams(window.location.search);
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var present = keys.filter(function (k) { return params.has(k); });
+  if (!present.length) return;
+  document.querySelectorAll('a[href*="cal.com"], a[href*="buy.stripe.com"]').forEach(function (link) {
+    try {
+      var url = new URL(link.href);
+      present.forEach(function (k) { url.searchParams.append(k, params.get(k)); });
+      link.href = url.href;
+    } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

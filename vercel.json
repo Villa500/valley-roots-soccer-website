@@ -148,6 +148,14 @@
     {
       "source": "/club-tryout-prep-hanford-visalia",
       "destination": "/club-tryout-prep-hanford-visalia.html"
+    },
+    {
+      "source": "/gift",
+      "destination": "/gift.html"
+    },
+    {
+      "source": "/academy",
+      "destination": "/academy.html"
     }
   ],
   "headers": [
