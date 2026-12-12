@@ -102,6 +102,10 @@
       "destination": "/partner-training.html"
     },
     {
+      "source": "/small-group",
+      "destination": "/small-group.html"
+    },
+    {
       "source": "/tulare-soccer-training",
       "destination": "/tulare-soccer-training.html"
     },
@@ -116,10 +120,6 @@
     {
       "source": "/gear",
       "destination": "/gear.html"
-    },
-    {
-      "source": "/blog-winter-soccer-camp-hanford-visalia",
-      "destination": "/blog-winter-soccer-camp-hanford-visalia.html"
     },
     {
       "source": "/partners",
@@ -197,6 +197,18 @@
           "value": "camera=(), microphone=(), geolocation=()"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog-winter-soccer-camp-hanford-visalia.html",
+      "destination": "/small-group",
+      "permanent": false
+    },
+    {
+      "source": "/blog-winter-soccer-camp-hanford-visalia",
+      "destination": "/small-group",
+      "permanent": false
     }
   ]
 }
