@@ -1,1 +1,1 @@
-{"checked_at":"2026-12-09T01:03:31.786914Z","camps":[{"city":"Hanford","capacity":16,"sold":0,"left":16},{"city":"Visalia","capacity":16,"sold":0,"left":16}]}
+{"visalia": {"sold": 1, "cap": 16, "remaining": 15, "dates": "Dec 28-30, 2026", "status": "open"}, "hanford": {"status": "canceled"}}
