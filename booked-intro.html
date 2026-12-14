@@ -29,7 +29,7 @@
 <main>
 <section class="hero"><div class="wrap">
 <div class="copy"><div class="mono tag">Partner intro / Confirmed</div><h1>You’re<br>booked<span>.</span></h1>
-<p>Your 60-minute Partner Intro is booked for two players at $45 each ($90 total). Coach Jesus will text you the field and exact time.</p><div class="actions"><a class="link" href="tel:+18058850255">Call (805) 885-0255 <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#arr"/></svg></a></div></div>
+<p>Your 60-minute discounted Partner Intro is booked for two players at $35 each ($70 total). Ongoing sessions moving forward are $45 per player ($90 total) or $180 per player per month. Coach Jesus will text you the field and exact time.</p><div class="actions"><a class="link" href="tel:+18058850255">Call (805) 885-0255 <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#arr"/></svg></a></div></div>
 <svg class="board" viewBox="0 0 600 440" role="img" aria-label="GIVE AND GO passing drill">
 <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" opacity=".19"/></pattern>
 <marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="var(--orange)"/></marker></defs>
@@ -46,8 +46,9 @@
 <div class="row mono"><span>Visalia · Hanford · Lemoore</span><a href="tel:+18058850255">(805) 885-0255</a></div></div></footer>
 <script src="assets/funnel-v3.js"></script>
 <script>
-if (typeof window.fbq === "function") {
-  window.fbq("track", "Schedule", {content_name: "Partner Intro", value: 90, currency: "USD"});
+if (typeof window.fbq === "function" && !sessionStorage.getItem("vrs_sched_fired")) {
+  sessionStorage.setItem("vrs_sched_fired", "1");
+  window.fbq("track", "Schedule", {content_name: "Partner Intro", value: 70, currency: "USD"});
 }
 </script>
 </body></html>

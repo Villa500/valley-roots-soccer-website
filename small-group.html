@@ -129,7 +129,7 @@
       </div>
       <p class="form-note">Coach Jesus replies personally. No auto-texts, no drip emails, no sales calls.</p>
     </div>
-  </div></section><section class="wrap split band"><h2>Have a teammate?<span>.</span></h2><div><p>Bring a friend for a 60-minute Partner Intro at $45 each ($90 total).</p><div class="actions"><a class="btn" href="/partner-intro">Start with a paid intro <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#arr"/></svg></a></div></div></section>
+  </div></section><section class="wrap split band"><h2>Have a teammate?<span>.</span></h2><div><p>Bring a friend for a discounted 60-minute Partner Intro at $35 each ($70 total), then $45 per player ($90 total) moving forward.</p><div class="actions"><a class="btn" href="/partner-intro">Start with a paid intro <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#arr"/></svg></a></div></div></section>
 </main>
 <footer class="dark"><div class="wrap"><div class="row"><a class="brand" href="/"><svg class="crest" viewBox="0 0 100 104" aria-hidden="true"><use href="#symbol"/></svg><span>VALLEY ROOTS<small>SOCCER</small></span></a><nav><a href="/coach.html">Coach</a><a href="/about.html">About</a><a href="/blog.html">Stories</a><a href="/winter-camp">Winter camp</a><a href="/book.html">Book a session</a></nav></div>
 <div class="row mono"><span>Visalia · Hanford · Lemoore</span><a href="tel:+18058850255">(805) 885-0255</a></div></div></footer>
@@ -261,10 +261,10 @@
         body: JSON.stringify(payload),
         signal: controller.signal
       });
-      if (response.status !== 200) throw new Error('Waitlist submit failed');
+      if (!response.ok) throw new Error('Waitlist submit failed');
       var result = await response.json();
       if (!result.ok) throw new Error('Waitlist submit failed');
-      bucketLine.textContent = formatBucket(result.bucket);
+      bucketLine.textContent = result.bucket ? formatBucket(result.bucket) : (payload.city + ' · ' + payload.ageBand + ' pod waitlist');
     } catch (error) {
       showFallback();
       return;
