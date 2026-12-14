@@ -43,7 +43,7 @@
 <text x="20" y="22">VRS / PASS AND MOVE</text><text x="580" y="428" text-anchor="end">COACH JESUS +</text></svg></div></section><section id="apply" class="wrap split band"><div><h2>Find a pod<span>.</span></h2><p>Coach Jesus matches players by city, age, level and available days. When three or four players match, he’ll contact you to arrange the paid intro.</p></div>
   <div class="form-card">
     <p class="form-error" id="form-error" role="alert"></p>
-    <form id="pod-form" novalidate>
+    <form id="pod-form" method="post" action="/api/small-group-waitlist" novalidate>
       <div class="field">
         <label for="player">1. Player name</label>
         <input type="text" id="player" name="player" autocomplete="off" placeholder="First name is enough">
@@ -90,7 +90,8 @@
         <label for="contact">5. Parent name and contact</label>
         <input type="text" id="contact" name="contact" autocomplete="off" placeholder="Jamie Rivera, (559) 555-0123">
       </div>
-      <button class="btn" type="submit" style="width:100%">Send my application</button>
+      <button class="btn" type="submit" disabled style="width:100%">Send my application</button>
+      <noscript><p class="form-note">JavaScript is required to submit this form. Call or text <a href="tel:+18058850255">(805) 885-0255</a> to join the pod waitlist.</p></noscript>
       <p class="form-note">Enter your name and the best phone number or email to reach you. If you need help, call or text <a href="tel:+18058850255" style="font-weight:800;text-decoration:underline">(805) 885-0255</a>.</p>
     </form>
 
@@ -144,6 +145,7 @@
   var confirmed = document.getElementById('pod-confirmed');
   var bucketLine = document.getElementById('pod-bucket');
   var submitButton = form.querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = false;
   var preview = document.getElementById('preview');
   var smsLink = document.getElementById('send-sms');
   var mailLink = document.getElementById('send-email');

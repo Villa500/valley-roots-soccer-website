@@ -475,7 +475,9 @@ if(/^https?:$/.test(location.protocol)&&/^(www\.)?valleyrootssoccer\.com$/.test(
  const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-F3X46JNZ7H';document.head.appendChild(ga);
  document.addEventListener('click',e=>{
   const a=e.target.closest('a.btn,a.camp,a[href^="tel:"]');if(!a)return;
-  gtag('event','click',{event_category:a.protocol==='tel:'?'contact':'cta',event_label:a.textContent.trim(),link_url:a.href});
+  if(a.protocol==='sms:'||a.protocol==='mailto:')return;
+  const safePath=a.protocol==='tel:'?'tel':(a.origin===location.origin?a.pathname:a.origin+a.pathname);
+  gtag('event','click',{event_category:a.protocol==='tel:'?'contact':'cta',event_label:a.textContent.trim().slice(0,60),link_url:safePath});
  });
 }
 (function (window, document) {

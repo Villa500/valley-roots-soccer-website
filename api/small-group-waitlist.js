@@ -168,8 +168,9 @@ module.exports = async function handler(req, res) {
   const city = clean(input.city);
   const ageBand = clean(input.ageBand);
   const level = clean(input.level);
-  const parentName = clean(input.parentName);
-  const contact = clean(input.contact);
+  const cleanLine = (v, max = 120) => clean(v).replace(/[\r\n\t\x00-\x1f\x7f]+/g, ' ').trim().slice(0, max);
+  const parentName = cleanLine(input.parentName, 80);
+  const contact = cleanLine(input.contact, 120);
   const requestedDays = typeof input.days === 'string' ? input.days.split(',').map(clean) : input.days;
 
   const fields = {};
@@ -193,14 +194,18 @@ module.exports = async function handler(req, res) {
   const bucket = [city, ageBand, days.join('+')].join('|');
   const received = { city, ageBand, level, days, parentName, contact };
   const utm = input.utm && typeof input.utm === 'object' && !Array.isArray(input.utm)
-    ? Object.fromEntries(Object.entries(input.utm).filter(([key]) => /^utm_/.test(key)))
+    ? Object.fromEntries(
+        Object.entries(input.utm)
+          .filter(([key, val]) => /^utm_[a-z0-9_]{1,32}$/i.test(key) && typeof val === 'string')
+          .map(([key, val]) => [key, cleanLine(val, 80)])
+      )
     : {};
   const metadata = {
     utm,
-    fbclid: input.fbclid,
-    pixelId: input.pixelId,
-    page: input.page,
-    userAgent: input.userAgent
+    fbclid: typeof input.fbclid === 'string' ? cleanLine(input.fbclid, 120) : '',
+    pixelId: typeof input.pixelId === 'string' ? cleanLine(input.pixelId, 32) : '',
+    page: typeof input.page === 'string' ? cleanLine(input.page, 120) : '',
+    userAgent: typeof input.userAgent === 'string' ? cleanLine(input.userAgent, 180) : ''
   };
 
   let matchedExisting = 0;
@@ -211,19 +216,15 @@ module.exports = async function handler(req, res) {
   const record = { bucket, received, metadata };
   waitlist.set(id, record);
 
-  let notified = { telegram: false, email: false };
   try {
-    notified = await notify(record, clean(input.playerName));
+    await notify(record, cleanLine(input.playerName, 60));
   } catch {
-    notified = { telegram: false, email: false };
   }
 
+  res.setHeader('Cache-Control', 'no-store');
   return res.status(200).json({
     ok: true,
     id,
-    bucket,
-    received,
-    matchedExisting,
-    notified
+    bucket
   });
 };
