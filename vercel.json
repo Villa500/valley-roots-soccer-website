@@ -102,6 +102,14 @@
       "destination": "/partner-training.html"
     },
     {
+      "source": "/partner-intro",
+      "destination": "/partner-intro.html"
+    },
+    {
+      "source": "/booked-intro",
+      "destination": "/booked-intro.html"
+    },
+    {
       "source": "/small-group",
       "destination": "/small-group.html"
     },

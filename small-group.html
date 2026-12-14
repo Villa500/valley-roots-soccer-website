@@ -14,6 +14,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://valleyrootssoccer.com/"},{"@type":"ListItem","position":2,"name":"Small Group Training","item":"https://valleyrootssoccer.com/small-group"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Small Group Soccer Training","serviceType":"Youth soccer training, 3 to 4 players per pod","provider":{"@type":"SportsActivityLocation","name":"Valley Roots Soccer","url":"https://valleyrootssoccer.com/","telephone":"+18058850255","areaServed":["Hanford CA","Visalia CA","Lemoore CA"]},"offers":{"@type":"Offer","price":"35","priceCurrency":"USD","description":"$35 per player per 60 minute session. $140 per player per month for four sessions.","url":"https://valleyrootssoccer.com/small-group"}}</script>
 <link rel="stylesheet" href="styles.css">
+<script>window.VRS_META_PIXEL_ID = "";</script>
+<script src="/assets/vrs-pixel.js" defer></script>
 <style>
   :root { --cream:#F3F0E7; --ink:#141512; --mid:#41423C; --grey:#64655C; --light:#D8D3C6; --accent:#D97447; }
   *,*::before,*::after { box-sizing:border-box; }
@@ -84,6 +86,7 @@
   .form-error.on { display:block; }
   .thanks { display:none; }
   .thanks.on { display:block; }
+  .form-card .btn:disabled { cursor:wait; opacity:.65; }
   .thanks h3 { font:900 clamp(28px,5vw,44px) 'Barlow Condensed',sans-serif; text-transform:uppercase; margin:0 0 10px; }
   .start-faster { margin-top:22px; border:2px solid var(--ink); padding:clamp(18px,3vw,26px); background:#fff; }
   .start-faster .sf-kicker { display:inline-block; background:var(--accent); border:1px solid var(--ink); padding:5px 10px; font:900 11px Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
@@ -174,7 +177,7 @@
 <section class="section apply" id="apply"><div class="wrap">
   <div class="section-kicker">Rolling application</div>
   <h2>Apply for a pod</h2>
-  <p class="copy">Five fields, about forty seconds. It goes straight to Coach Jesus as a text or an email, so there is no account to create and nothing to download. A first session is always paid at $35 and always a real session.</p>
+  <p class="copy">Five fields, about forty seconds. Apply to join the waitlist. There is no account to create. A first session is always paid at $35 and always a real session.</p>
 
   <div class="form-card">
     <p class="form-error" id="form-error" role="alert"></p>
@@ -223,11 +226,23 @@
       </fieldset>
       <div class="field">
         <label for="contact">5. Parent name and contact</label>
-        <input type="text" id="contact" name="contact" autocomplete="off" placeholder="Name and the best number or email">
+        <input type="text" id="contact" name="contact" autocomplete="off" placeholder="Jamie Rivera, (559) 555-0123">
       </div>
       <button class="btn" type="submit" style="width:100%">Send my application</button>
-      <p class="form-note">Submitting opens the application as a text message or an email to Valley Roots Soccer, whichever you prefer. Nothing is sent until you press send in your own messaging app. If neither opens, call or text <a href="tel:+18058850255" style="font-weight:800;text-decoration:underline">(805) 885-0255</a>.</p>
+      <p class="form-note">Enter your name and the best phone number or email to reach you. If you need help, call or text <a href="tel:+18058850255" style="font-weight:800;text-decoration:underline">(805) 885-0255</a>.</p>
     </form>
+
+    <div class="thanks" id="pod-confirmed" tabindex="-1" aria-labelledby="pod-confirmed-title">
+      <h3 id="pod-confirmed-title">You are on the list.</h3>
+      <p id="pod-bucket"></p>
+      <div class="start-faster">
+        <h4 style="text-transform:none">Start Faster: Invite 1-2 Teammates or Book $70 Partner Intro Now</h4>
+        <p>A pod opens at 3 players. The first Small Group session is paid at $35 per player.</p>
+        <div class="actions">
+          <a class="btn" href="https://cal.com/valley-roots-soccer-u0gi9m/partner-training-60min">Book the $70 Partner Intro</a>
+        </div>
+      </div>
+    </div>
 
     <div class="thanks" id="thanks" aria-live="polite">
       <h3>Application ready</h3>
@@ -258,7 +273,7 @@
 <section class="section"><div class="wrap">
   <div class="section-kicker">Common questions</div>
   <h2>Good to know</h2>
-  <article class="faq"><h3>What does small group training cost?</h3><p>$35 per player for a 60 minute session, or $140 per player per month for four sessions. The first session is paid, so there is no free trial to schedule.</p></article>
+  <article class="faq"><h3>What does small group training cost?</h3><p>$35 per player for a 60 minute session, or $140 per player per month for four sessions. The first session is paid at $35 per player.</p></article>
   <article class="faq"><h3>How many players are in a pod?</h3><p>Three or four. Never more than four, because five players means somebody is standing in a line instead of touching the ball.</p></article>
   <article class="faq"><h3>What if I do not know any other players?</h3><p>That is exactly what the waitlist is for. Apply, and your player joins a city, age and day bucket. When a third player joins the same bucket, the pod opens.</p></article>
   <article class="faq"><h3>Which days can pods train?</h3><p>Wednesday 4:15-8:00 PM, Friday 4:15-8:00 PM, and Saturday 10:30 AM-12:30 PM. Monday, Tuesday and Thursday are not available.</p></article>
@@ -289,6 +304,9 @@
   var form = document.getElementById('pod-form');
   var err = document.getElementById('form-error');
   var thanks = document.getElementById('thanks');
+  var confirmed = document.getElementById('pod-confirmed');
+  var bucketLine = document.getElementById('pod-bucket');
+  var submitButton = form.querySelector('[type="submit"]');
   var preview = document.getElementById('preview');
   var smsLink = document.getElementById('send-sms');
   var mailLink = document.getElementById('send-email');
@@ -314,8 +332,46 @@
     return lines.join('\n');
   }
 
-  form.addEventListener('submit', function (e) {
+  function splitContact(value) {
+    var email = value.match(/[^\s<>,;:@]+@[^\s<>,;:@]+\.[^\s<>,;:@]+/);
+    var phone = value.match(/\+?\(?\d[\d().\s-]*\d/);
+    var match = email || (phone && phone[0].replace(/\D/g, '').length >= 10 ? phone : null);
+    return {
+      parentName: match ? value.replace(match[0], ' ').replace(/^[\s,;:<>-]+|[\s,;:<>-]+$/g, '') : '',
+      contact: match ? match[0] : value
+    };
+  }
+
+  function attribution() {
+    var captured = window.VRS_UTM || {};
+    var utm = {};
+    Object.keys(captured).forEach(function (key) {
+      if (/^utm_/.test(key)) utm[key] = captured[key];
+    });
+    return { utm: utm, fbclid: captured.fbclid || '', pixelId: window.VRS_META_PIXEL_ID || '' };
+  }
+
+  function showFallback() {
+    var body = compose();
+    preview.textContent = body;
+    smsLink.href = 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(body);
+    mailLink.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Small group application: ' + val('player')) + '&body=' + encodeURIComponent(body);
+    thanksLine.textContent = 'Direct submission is unavailable. Send your application from your own text or email app.';
+    thanks.classList.add('on');
+    thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function formatBucket(bucket) {
+    var parts = bucket.split('|');
+    var availableDays = parts[2].split('+');
+    var lastDay = availableDays.pop();
+    var dayLine = availableDays.length ? availableDays.join(', ') + ' and ' + lastDay : lastDay;
+    return [parts[0], parts[1], dayLine].join(' · ');
+  }
+
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
+    if (submitButton.disabled) return;
     var missing = [];
     if (!val('player')) missing.push('player name');
     if (!val('age')) missing.push('age band');
@@ -323,32 +379,74 @@
     if (!val('city')) missing.push('city');
     if (!days().length) missing.push('at least one day');
     var contact = val('contact');
+    var parent = splitContact(contact);
     var hasPhone = (contact.replace(/\D/g, '').length >= 10);
-    var hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    var hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parent.contact);
     if (!contact) {
       missing.push('parent name and a phone or email');
     } else if (!hasPhone && !hasEmail) {
       missing.push('a phone number or an email we can reply to');
     }
+    thanks.classList.remove('on');
+    smsLink.removeAttribute('href');
+    mailLink.removeAttribute('href');
+    preview.textContent = '';
     if (missing.length) {
       err.textContent = 'One thing missing: ' + missing.join(', ') + '.';
       err.classList.add('on');
-      // never leave a stale application and live send links on screen
-      thanks.classList.remove('on');
-      smsLink.removeAttribute('href');
-      mailLink.removeAttribute('href');
-      preview.textContent = '';
       return;
     }
     err.classList.remove('on');
-    var body = compose();
-    preview.textContent = body;
-    smsLink.href = 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(body);
-    mailLink.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Small group application: ' + val('player')) + '&body=' + encodeURIComponent(body);
-    thanksLine.textContent = 'Application ready for ' + val('player') + ' in ' + val('city') + '. Pick how you want to send it. Nothing has been sent yet.';
-    thanks.classList.add('on');
-    thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (window.gtag) { gtag('event', 'small_group_application_ready', { city: val('city'), age_band: val('age') }); }
+    var tracking = attribution();
+    var payload = {
+      city: val('city'),
+      ageBand: val('age'),
+      level: val('level'),
+      days: days(),
+      playerName: val('player'),
+      parentName: parent.parentName,
+      contact: parent.contact,
+      utm: tracking.utm,
+      fbclid: tracking.fbclid,
+      pixelId: tracking.pixelId,
+      page: 'small-group'
+    };
+
+    var idleLabel = submitButton.textContent;
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 12000);
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    try {
+      var response = await fetch('/api/small-group-waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (response.status !== 200) throw new Error('Waitlist submit failed');
+      var result = await response.json();
+      if (!result.ok) throw new Error('Waitlist submit failed');
+      bucketLine.textContent = formatBucket(result.bucket);
+    } catch (error) {
+      showFallback();
+      return;
+    } finally {
+      clearTimeout(timeout);
+      submitButton.disabled = false;
+      submitButton.textContent = idleLabel;
+    }
+
+    form.hidden = true;
+    confirmed.classList.add('on');
+    confirmed.focus({ preventScroll: true });
+    confirmed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', { content_name: 'Small-Group Pod Waitlist', value: 35, currency: 'USD' });
+    }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'small_group_application_ready', { city: payload.city, age_band: payload.ageBand });
+    }
   });
 
   function copyText(text, button, okLabel, failLabel, idleLabel) {

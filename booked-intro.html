@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141512">
+  <meta name="robots" content="noindex">
+  <title>Partner Intro Booked | Valley Roots Soccer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.VRS_META_PIXEL_ID = "";</script>
+  <script src="/assets/vrs-pixel.js" defer></script>
+  <style>
+    .booking-shell { width:min(880px, calc(100% - 40px)); margin-inline:auto; }
+    .booking-brand { display:flex; align-items:center; min-height:82px; border-bottom:1px solid var(--light); }
+    .booking-brand img { width:164px; height:auto; }
+    .booking-hero { padding-block:clamp(42px, 7vw, 90px); background:var(--ink); color:var(--cream); }
+    .booking-hero h1 { max-width:760px; font:900 clamp(48px, 8vw, 96px)/.9 'Barlow Condensed', sans-serif; text-transform:uppercase; }
+    .booking-paid { margin-top:22px; color:var(--accent); font-weight:800; }
+    .booking-hero p { line-height:1.65; }
+    .booking-location { margin-top:6px; }
+    .booking-body { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 6vw, 74px); padding-block:clamp(32px, 5vw, 64px); }
+    .booking-body h2 { font:800 42px/.95 'Barlow Condensed', sans-serif; text-transform:uppercase; }
+    .booking-body ul { margin-top:18px; border-top:1px solid var(--light); }
+    .booking-body li { padding:10px 0; border-bottom:1px solid var(--light); line-height:1.5; }
+    .booking-help { border-top:3px solid var(--accent); padding-top:12px; align-self:start; }
+    .booking-help p { line-height:1.65; }
+    .booking-help p + p { margin-top:14px; }
+    .booking-links { display:flex; flex-wrap:wrap; gap:12px 22px; border-top:1px solid var(--light); padding-block:20px 32px; font-size:14px; }
+    .booking-help a, .booking-links a { text-decoration:underline; text-underline-offset:.2em; }
+    @media (max-width:620px) {
+      .booking-body { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="booking-brand">
+    <div class="booking-shell"><img src="https://storage.googleapis.com/aspire-email-images/Personal/Valley%20Roots/VRS.png" alt="Valley Roots Soccer"></div>
+  </header>
+  <main>
+    <section class="booking-hero">
+      <div class="booking-shell">
+        <h1>Your Partner Intro is booked.</h1>
+        <p class="booking-paid">Paid session · $70 total for two players</p>
+        <p class="booking-location">Coach Jesus will text the field and the exact time.</p>
+      </div>
+    </section>
+    <div class="booking-body booking-shell">
+      <section aria-labelledby="gear-title">
+        <h2 id="gear-title">What to bring</h2>
+        <ul>
+          <li>Ball</li>
+          <li>Cleats</li>
+          <li>Shin guards</li>
+          <li>Water</li>
+        </ul>
+      </section>
+      <div class="booking-help">
+        <p>If you need to reschedule, use the link in your booking confirmation at least 24 hours before your session.</p>
+        <p>Questions? Text or call <a href="tel:+18058850255">(805) 885-0255</a>.</p>
+      </div>
+    </div>
+    <div class="booking-links booking-shell">
+      <a href="/partner-intro">Partner Intro</a>
+      <a href="/small-group">Small Group</a>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Schedule', { content_name: 'Partner Intro $70', value: 70, currency: 'USD' });
+      }
+    });
+  </script>
+</body>
+</html>
