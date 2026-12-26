@@ -5,9 +5,12 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_TRACKED_IPS = 1024;
 const MAX_WAITLIST_RECORDS = 500;
 const CITIES = ['Hanford', 'Visalia', 'Lemoore'];
-const AGE_BANDS = ['U8', 'U10', 'U12'];
-const LEVELS = ['Rec', 'Comp-Club'];
-const DAYS = ['Wed', 'Fri', 'Sat'];
+const AGE_BANDS = ['U8', 'U10', 'U11/12', 'U12', 'U12/13'];
+const LEVELS = ['Rec', 'Comp-Club', 'Developing'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const PORTAL_MATCHMAKER_URL =
+  process.env.VRS_PORTAL_MATCHMAKER_URL ||
+  'https://portal.valleyrootssoccer.com/api/matchmaker';
 
 const requestsByIp = new Map();
 const waitlist = new Map();
@@ -26,7 +29,7 @@ function allowRequest(req) {
   }
 
   const recent = (requestsByIp.get(ip) || []).filter(time => time > cutoff);
-  if (recent.length >= 5) return false;
+  if (recent.length >= 8) return false;
   recent.push(cutoff + RATE_WINDOW_MS);
   requestsByIp.set(ip, recent);
   return true;
@@ -79,7 +82,7 @@ function clean(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-async function postJson(url, payload, headers = {}, timeoutMs = 3000) {
+async function postJson(url, payload, headers = {}, timeoutMs = 4500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -89,19 +92,20 @@ async function postJson(url, payload, headers = {}, timeoutMs = 3000) {
       body: JSON.stringify(payload),
       signal: controller.signal
     });
-    return response.ok;
+    if (!response.ok) return null;
+    return await response.json().catch(() => ({ ok: true }));
   } catch {
-    return false;
+    return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
-function leadMessage(record, playerName) {
+function leadMessage(record, playerName, intent) {
   const { received, bucket, metadata } = record;
   const campaign = metadata.utm && metadata.utm.utm_campaign;
   return [
-    'New Small Group waitlist',
+    intent === 'partner' ? 'New Partner Match request' : 'New Small Group waitlist',
     'Player: ' + (playerName || 'not given'),
     'City: ' + received.city,
     'Age band: ' + received.ageBand,
@@ -114,32 +118,46 @@ function leadMessage(record, playerName) {
   ].filter(Boolean).join('\n');
 }
 
-// Best effort internal alert to Coach Jesus. Never parent-facing, never able to
-// fail the request, and completely silent when the Vercel env vars are unset.
-async function notify(record, playerName) {
-  const text = leadMessage(record, playerName);
+async function persistAndNotify(record, playerName, intent, page) {
+  const text = leadMessage(record, playerName, intent);
   const token = process.env.VRS_TELEGRAM_BOT_TOKEN;
   const chatId = process.env.VRS_TELEGRAM_CHAT_ID;
   const resendKey = process.env.RESEND_API_KEY;
 
+  const portal = postJson(PORTAL_MATCHMAKER_URL, {
+    intent,
+    city: record.received.city,
+    ageBand: record.received.ageBand,
+    level: record.received.level,
+    days: record.received.days,
+    playerName: playerName || 'Player',
+    parentName: record.received.parentName,
+    contact: record.received.contact,
+    utm: record.metadata.utm,
+    page: page || (intent === 'partner' ? 'partner-intro' : 'small-group')
+  }, { Origin: 'https://valleyrootssoccer.com' }, 4500);
+
   const telegram = (token && chatId)
     ? postJson('https://api.telegram.org/bot' + token + '/sendMessage',
         { chat_id: chatId, text, disable_web_page_preview: true }, {}, 3000)
-        .catch(() => false)
-    : Promise.resolve(false);
+    : Promise.resolve(null);
 
   const email = resendKey
     ? postJson('https://api.resend.com/emails', {
         from: process.env.VRS_RESEND_FROM || 'Valley Roots Soccer <onboarding@resend.dev>',
         to: ['valleyrootssoccer@gmail.com'],
-        subject: 'Small Group waitlist: ' + record.bucket,
+        subject: (intent === 'partner' ? 'Partner Match: ' : 'Small Group waitlist: ') + record.bucket,
         text
-      }, { Authorization: 'Bearer ' + resendKey }, 3000).catch(() => false)
-    : Promise.resolve(false);
+      }, { Authorization: 'Bearer ' + resendKey }, 3000)
+    : Promise.resolve(null);
 
-  // concurrent, so the two 3 s budgets overlap instead of stacking to 6 s
-  const [telegramOk, emailOk] = await Promise.all([telegram, email]);
-  return { telegram: Boolean(telegramOk), email: Boolean(emailOk) };
+  const [portalRes, telegramRes, emailRes] = await Promise.all([portal, telegram, email]);
+  return {
+    persisted: Boolean(portalRes && portalRes.ok),
+    waitingMatches: portalRes && typeof portalRes.waitingMatches === 'number' ? portalRes.waitingMatches : 0,
+    telegram: Boolean(telegramRes),
+    email: Boolean(emailRes)
+  };
 }
 
 function validationError(res, fields) {
@@ -165,21 +183,26 @@ module.exports = async function handler(req, res) {
   if (parsed.reason) return validationError(res, { body: parsed.reason });
 
   const input = parsed.body;
+  if (clean(input.website)) {
+    return validationError(res, { body: 'Spam rejected.' });
+  }
+  const intent = input.intent === 'partner' ? 'partner' : 'pod';
   const city = clean(input.city);
   const ageBand = clean(input.ageBand);
   const level = clean(input.level);
   const cleanLine = (v, max = 120) => clean(v).replace(/[\r\n\t\x00-\x1f\x7f]+/g, ' ').trim().slice(0, max);
+  const playerName = cleanLine(input.playerName, 60);
   const parentName = cleanLine(input.parentName, 80);
   const contact = cleanLine(input.contact, 120);
   const requestedDays = typeof input.days === 'string' ? input.days.split(',').map(clean) : input.days;
 
   const fields = {};
   if (!CITIES.includes(city)) fields.city = 'Choose Hanford, Visalia or Lemoore.';
-  if (!AGE_BANDS.includes(ageBand)) fields.ageBand = 'Choose U8, U10 or U12.';
+  if (!AGE_BANDS.includes(ageBand)) fields.ageBand = 'Choose U8, U10, U11/12 or U12/13.';
   if (!LEVELS.includes(level)) fields.level = 'Choose Rec or Comp-Club.';
   if (!Array.isArray(requestedDays) || !requestedDays.length ||
       Array.from(requestedDays).some(day => !DAYS.includes(day))) {
-    fields.days = 'Choose at least one of Wed, Fri or Sat.';
+    fields.days = 'Choose at least one available training day.';
   }
   if (parentName.length < 2 || parentName.length > 80) {
     fields.parentName = 'Enter a parent name between 2 and 80 characters.';
@@ -208,16 +231,13 @@ module.exports = async function handler(req, res) {
     userAgent: typeof input.userAgent === 'string' ? cleanLine(input.userAgent, 180) : ''
   };
 
-  let matchedExisting = 0;
-  for (const entry of waitlist.values()) {
-    if (entry.bucket === bucket) matchedExisting++;
-  }
   if (waitlist.size >= MAX_WAITLIST_RECORDS) waitlist.delete(waitlist.keys().next().value);
   const record = { bucket, received, metadata };
   waitlist.set(id, record);
 
+  let delivery = { persisted: false, waitingMatches: 0 };
   try {
-    await notify(record, cleanLine(input.playerName, 60));
+    delivery = await persistAndNotify(record, playerName, intent, metadata.page);
   } catch {
   }
 
@@ -225,6 +245,8 @@ module.exports = async function handler(req, res) {
   return res.status(200).json({
     ok: true,
     id,
-    bucket
+    bucket,
+    persisted: delivery.persisted,
+    waitingMatches: delivery.waitingMatches
   });
 };

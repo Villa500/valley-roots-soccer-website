@@ -151,8 +151,9 @@ h1{font-size:min(8.15vw,128px);line-height:.89;margin-bottom:24px}
 #seats{margin-top:22px}
 #seats b{font-size:18px;border-bottom:3px solid var(--orange)}
 .field{margin-bottom:20px;font-weight:600}
-.field-row,.days{display:flex;gap:12px}
-.field-row>div,.day-opt{flex:1;min-width:0}
+.field-row,.days{display:flex;gap:10px;flex-wrap:wrap}
+.field-row>div{flex:1;min-width:130px}
+.day-opt{flex:1 1 68px;min-width:64px}
 .field input[type=text],select,.day-opt label{background:transparent;color:inherit;font:400 16px Inter,Arial,sans-serif;width:100%;padding:14px 10px;border:1px solid #89898c;border-radius:4px;margin-top:7px}
 .field input[type=text]{cursor:text}
 .day-opt{position:relative}

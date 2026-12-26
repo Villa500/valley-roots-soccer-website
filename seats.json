@@ -1,1 +1,12 @@
-{"visalia": {"sold": 1, "cap": 16, "remaining": 15, "dates": "Dec 28-30, 2026", "status": "open"}, "hanford": {"status": "canceled"}}
+{
+  "visalia": {
+    "sold": 0,
+    "cap": 16,
+    "remaining": 0,
+    "dates": "Dec 28-30, 2026",
+    "status": "canceled"
+  },
+  "hanford": {
+    "status": "canceled"
+  }
+}
